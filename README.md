@@ -4,7 +4,10 @@
 
 # Full Metal Daemon Muramasa: 2K HD Patch
 
-Play **Full Metal Daemon Muramasa** (JAST USA English PC v1.04) in sharp 2560x1440 resolution. This patch replaces the original 1024x576 artwork, videos, and text with 2K HD versions and fixes memory crashes on modern Windows.
+Play **Full Metal Daemon Muramasa** (JAST USA English PC v1.04 and GOG) in sharp 2560x1440 resolution. This patch replaces the original 1024x576 artwork, videos, and text with 2K HD versions and fixes memory crashes on modern Windows.
+
+> [!NOTE]
+> **GOG version:** Install the 18+ restoration patch first so `cg.npk` matches before running this installer.
 Model: 4x DAT2 + SD V1b34 Strong
 ## Before and After
 
@@ -47,16 +50,16 @@ Model: 4x DAT2 + SD V1b34 Strong
 - **2K Cutscenes**: 78 in-game videos in 2K.
 - **Sharp Text**: High-resolution dialogue fonts, title logo, and opening poem graphics.
 - **Extra Launcher Options**: Pick 2560x1440 Borderless, toggle HD assets, or skip the intro from the standard game launcher.
-- **Crash Fixes**: Expands memory limits to 4 GiB and keeps a backup of your original `muramasa_en.exe`.
+- **Crash Fixes**: Expands memory limits to 4 GiB and keeps a backup of your original `muramasa_en.exe` / `muramasa_en_GOG.exe`.
 
 ## How to Install
 
 1. Download **`Install_Muramasa_HD_Patch.exe`** from [Latest Releases](https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/latest) and run it.
-2. Pick your Muramasa game folder (where `muramasa_en.exe` lives) and click **Install HD Patch**.
+2. Pick your Muramasa game folder (where `muramasa_en.exe` or `muramasa_en_GOG.exe` lives) and click **Install HD Patch**.
 
-The installer downloads the 2K asset packs (~8.06 GiB), checks file integrity, and patches your game. Launch `muramasa_en.exe` to play.
+The installer downloads the 2K asset packs (~8.06 GiB), checks file integrity, and patches your game. Launch `muramasa_en.exe` (or `muramasa_en_GOG.exe`) to play.
 
 ### Updating or Uninstalling
 
 - **Update**: Run a newer `Install_Muramasa_HD_Patch.exe` on the same game folder. It skips the 8 GiB asset packs you have and downloads the updated patch files.
-- **Uninstall**: Open `Install_Muramasa_HD_Patch.exe`, select your game folder, and click **Uninstall Patch**. This restores your original `muramasa_en.exe` and removes the patch files.
+- **Uninstall**: Open `Install_Muramasa_HD_Patch.exe`, select your game folder, and click **Uninstall Patch**. This restores your original `muramasa_en.exe` / `muramasa_en_GOG.exe` and removes the patch files.
