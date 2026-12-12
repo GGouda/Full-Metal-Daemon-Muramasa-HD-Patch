@@ -3,7 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Full Metal Daemon Muramasa HD Patch — Interactive Showcase</title>
+  <title>Full Metal Daemon Muramasa HD Patch — Interactive Before &amp; After Showcase</title>
+  <meta name="description" content="Compare Original (1024x576) vs HD Remaster (2560x1440) artwork, sprites, UI fonts, and opening movie for the Full Metal Daemon Muramasa (Soukou Akki Muramasa) HD Patch for JAST USA &amp; GOG.">
+  <link rel="canonical" href="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Full Metal Daemon Muramasa HD Patch — Interactive Showcase">
+  <meta property="og:description" content="Interactive before/after slider and zoom comparison for the Full Metal Daemon Muramasa HD Patch (1440p CGs, cutscenes, sharp HD fonts, 4GB crash fix for JAST USA &amp; GOG).">
+  <meta property="og:url" content="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase.html">
+  <meta property="og:image" content="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase_assets/cover_banner.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Full Metal Daemon Muramasa HD Patch — Interactive Showcase">
+  <meta name="twitter:description" content="Interactive 1440p HD vs original 576p comparison for Full Metal Daemon Muramasa (JAST USA &amp; GOG).">
+  <meta name="twitter:image" content="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase_assets/cover_banner.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Full Metal Daemon Muramasa HD Patch",
+    "alternateName": "Soukou Akki Muramasa HD Patch",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "url": "https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch",
+    "downloadUrl": "https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/latest",
+    "image": "https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase_assets/cover_banner.webp",
+    "description": "HD remaster patch for Full Metal Daemon Muramasa (JAST USA and GOG PC versions) featuring 5,460 upscaled 2560x1440 CGs and backgrounds, 78 HD cutscenes, crisp dialogue fonts, and a 4 GiB LAA crash fix.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <style>
     :root {
       --bg: #000000;
@@ -255,7 +281,7 @@
   <div class="container">
     <header>
       <div>
-        <h1>Full Metal Daemon Muramasa &mdash; HD 2K Patch</h1>
+        <h1>Full Metal Daemon Muramasa &mdash; HD Patch</h1>
         <p class="subtitle">Native 2560&times;1440 lossless WebP assets, upscaled DX cutscenes, crisp DirectX 11 fonts, and 4 GiB LAA stability.</p>
       </div>
       <div class="header-actions">
@@ -267,14 +293,14 @@
     <div class="tabs" id="scene-tabs"></div>
 
     <div class="compare-stage" id="compare-stage">
-      <img class="img-after" id="img-after" src="./showcase_assets/01_armor_after.webp" alt="2K HD Remaster">
+      <img class="img-after" id="img-after" src="./showcase_assets/01_armor_after.webp" alt="HD Remaster">
       <div class="layer-wrap img-before-wrap" id="img-before-wrap">
         <img class="img-before" id="img-before" src="./showcase_assets/01_armor_before.webp" alt="Original Stock">
       </div>
       <video class="vid-after is-hidden" id="vid-after" playsinline loop preload="metadata"></video>
       <video class="vid-before is-hidden" id="vid-before" playsinline loop muted preload="metadata"></video>
       <div class="label-pill label-before">Original (1024&times;576)</div>
-      <div class="label-pill label-after">2K HD Remaster (2560&times;1440)</div>
+      <div class="label-pill label-after">HD Remaster (2560&times;1440)</div>
       <div class="slider-line" id="slider-line"></div>
       <div class="slider-handle" id="slider-handle">&harr;</div>
     </div>
@@ -448,7 +474,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === scene.id));
       activeType = scene.type || 'image';
       caption.textContent = activeType === 'video'
-        ? 'Drag the slider left/right while playing to compare Original vs 2K HD.'
+        ? 'Drag the slider left/right while playing to compare Original vs HD.'
         : 'Drag slider or scroll wheel to zoom (drag image to pan when zoomed).';
       setZoom(1);
       zoomControls.classList.toggle('is-hidden', activeType === 'video');

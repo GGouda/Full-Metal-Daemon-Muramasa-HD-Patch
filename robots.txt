@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/sitemap.xml
