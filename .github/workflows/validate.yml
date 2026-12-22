@@ -88,12 +88,22 @@ jobs:
         with:
           version: 0.14.1
 
-      - name: Build Install_Muramasa_HD_Patch.exe
+      - name: Build and verify Install_Muramasa_HD_Patch.exe
         shell: pwsh
         run: |
           & .\installer_src\build.ps1 -OutExe .\Install_Muramasa_HD_Patch.exe
+          $manifest = Get-Content .\release_manifest.json -Raw | ConvertFrom-Json
           $vi = (Get-Item .\Install_Muramasa_HD_Patch.exe).VersionInfo
           Write-Host "PE FileVersion: $($vi.FileVersion)"
+          if ($vi.FileVersion -ne "$($manifest.patch_version).0") {
+            throw "PE FileVersion $($vi.FileVersion) != $($manifest.patch_version).0"
+          }
+          # Verify PE64 WINDOWS_GUI subsystem (2)
+          $bytes = [System.IO.File]::ReadAllBytes("$(Get-Location)\Install_Muramasa_HD_Patch.exe")
+          $lfa = [BitConverter]::ToInt32($bytes, 0x3C)
+          $subsys = [BitConverter]::ToUInt16($bytes, $lfa + 24 + 68)
+          Write-Host "PE Subsystem: $subsys (expected 2 = WINDOWS_GUI)"
+          if ($subsys -ne 2) { throw "PE Subsystem must be 2 (WINDOWS_GUI), got $subsys" }
 
       - name: Upload built installer artifact
         uses: actions/upload-artifact@v4

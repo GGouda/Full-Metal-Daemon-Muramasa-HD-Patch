@@ -1,5 +1,5 @@
 {
-  "patch_version": "1.0.3",
+  "patch_version": "1.0.4",
   "assets_tag": "assets-v1.0",
   "packs": [
     {
@@ -53,10 +53,10 @@
     },
     {
       "id": "core_patch",
-      "name": "Core DLL v1.0.3 (Non-Latin Path Fix)",
-      "url": "https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/download/assets-v1.0/Core_DLL_v1.0.3.zip",
+      "name": "Core DLL v1.0.4 (Non-Latin Path Fix & Version Banner)",
+      "url": "https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/download/assets-v1.0/Core_DLL_v1.0.4.zip",
       "size": 322164,
-      "sha256": "44db4103b8a5916f22fb5bc271877e6fe239d1fc293aec4389124511786fd92a"
+      "sha256": "02f862656eb5c9a3eb22238a7690da6d3edbc64cd9daae4727442f3ccb560c1b"
     }
   ]
 }

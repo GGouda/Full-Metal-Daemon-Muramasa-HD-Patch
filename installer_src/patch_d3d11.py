@@ -14,7 +14,7 @@ import pefile
 
 EXPECTED_V102_SHA256 = "583DFB7859AE0FC01833C853BD3ED81D7F71D145AB01BCC2D30DBC2C9BDA5288"
 OLD_BANNER = b"=== Muramasa 2K Patch (d3d11.dll proxy) attached ==="
-NEW_BANNER = b"=== Muramasa HD Patch v1.0.3 (d3d11) attached ==="
+NEW_BANNER = b"=== Muramasa HD Patch v1.0.4 (d3d11) attached ==="
 
 
 def align_up(val, align):

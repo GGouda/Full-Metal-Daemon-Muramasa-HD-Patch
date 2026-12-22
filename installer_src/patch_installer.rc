@@ -4,8 +4,8 @@
 1 24 "patch_installer.manifest"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     1,0,3,0
-PRODUCTVERSION  1,0,3,0
+FILEVERSION     1,0,4,0
+PRODUCTVERSION  1,0,4,0
 FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
 FILEFLAGS       0x0L
 FILEOS          VOS_NT_WINDOWS32
@@ -18,12 +18,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "GGouda\0"
             VALUE "FileDescription",  "Full Metal Daemon Muramasa HD Patch Installer\0"
-            VALUE "FileVersion",      "1.0.3.0\0"
+            VALUE "FileVersion",      "1.0.4.0\0"
             VALUE "InternalName",     "Install_Muramasa_HD_Patch\0"
             VALUE "LegalCopyright",   "Copyright (c) 2026 GGouda (MIT Code License)\0"
             VALUE "OriginalFilename", "Install_Muramasa_HD_Patch.exe\0"
             VALUE "ProductName",      "Full Metal Daemon Muramasa HD Patch\0"
-            VALUE "ProductVersion",   "1.0.3.0\0"
+            VALUE "ProductVersion",   "1.0.4.0\0"
         END
     END
     BLOCK "VarFileInfo"

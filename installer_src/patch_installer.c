@@ -17,14 +17,20 @@
 #include <string.h>
 #include <wchar.h>
 
-#define APP_VERSION_A  "1.0.3"
-#define APP_VERSION_W  L"1.0.3"
+#define APP_VERSION_A  "1.0.4"
+#define APP_VERSION_W  L"1.0.4"
 #define APP_TITLE_W    L"Full Metal Daemon Muramasa HD Patch Installer v" APP_VERSION_W
 #define DEFAULT_MANIFEST_URL L"https://raw.githubusercontent.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/main/release_manifest.json"
 #define RELEASES_URL   L"https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/latest"
 
+#define PATH_CAP                 1024
 #define GOG_18PLUS_CG_NPK_EXACT  1480008048ULL
 #define GOG_18PLUS_CG_NPK_MIN    1450000000ULL
+#define CORE_MANIFEST_EXACT_SZ   579536ULL
+#define VIDEO_MANIFEST_EXACT_SZ  4595ULL
+#define SCRIPT_FUNC_EXACT_SZ     112881ULL
+#define OVERRIDE_PHOTO_EXACT_SZ  245850ULL
+#define POEM25_EXACT_SZ          46193ULL
 #define FRESH_DISK_REQ_BYTES     (11ULL * 1024ULL * 1024ULL * 1024ULL)
 #define UPDATE_DISK_HEADROOM     (512ULL * 1024ULL * 1024ULL)
 #define MAX_PACKS                32
@@ -110,7 +116,7 @@ typedef struct {
 
 typedef struct {
     HWND hwnd;
-    WCHAR target_dir[MAX_PATH];
+    WCHAR target_dir[PATH_CAP];
     WCHAR exe_name[64];
     OperationMode mode;
     IniOptions opts;
@@ -130,11 +136,29 @@ static HBRUSH g_br_bg = NULL;
 static HBRUSH g_br_surface = NULL;
 static volatile LONG g_cancel = 0;
 static volatile LONG g_busy = 0;
+static int g_progress_val = 0;
+static HINTERNET g_active_req = NULL;
+static CRITICAL_SECTION g_net_cs;
 static HANDLE g_worker_thread = NULL;
 static WorkerCtx g_ctx;
 static WCHAR g_latest_remote_ver[32] = L"";
 static WCHAR g_session_log[16384] = L"";
 static CRITICAL_SECTION g_log_cs;
+
+static void set_active_request(HINTERNET hReq) {
+    EnterCriticalSection(&g_net_cs);
+    g_active_req = hReq;
+    LeaveCriticalSection(&g_net_cs);
+}
+
+static void abort_active_request(void) {
+    EnterCriticalSection(&g_net_cs);
+    if (g_active_req) {
+        WinHttpCloseHandle(g_active_req);
+        g_active_req = NULL;
+    }
+    LeaveCriticalSection(&g_net_cs);
+}
 
 static void log_append(const WCHAR *msg) {
     EnterCriticalSection(&g_log_cs);
@@ -168,6 +192,9 @@ static void ui_status(WorkerCtx *ctx, const WCHAR *fmt, ...) {
     log_append(buf);
     if (ctx && ctx->hwnd && !ctx->silent) {
         post_ui_text(ctx->hwnd, WM_APP_STATUS, buf);
+    } else if (ctx && ctx->silent) {
+        fwprintf(stdout, L"%ls\n", buf);
+        fflush(stdout);
     }
 }
 
@@ -917,6 +944,7 @@ static bool http_download_file_resumable(
         bool transfer_ok = false;
 
         if (hReq) {
+            set_active_request(hReq);
             DWORD redir = WINHTTP_OPTION_REDIRECT_POLICY_ALWAYS;
             WinHttpSetOption(hReq, WINHTTP_OPTION_REDIRECT_POLICY, &redir, sizeof(redir));
 
@@ -1019,7 +1047,12 @@ static bool http_download_file_resumable(
                     }
                 }
             }
-            WinHttpCloseHandle(hReq);
+            EnterCriticalSection(&g_net_cs);
+            if (g_active_req == hReq) {
+                g_active_req = NULL;
+                WinHttpCloseHandle(hReq);
+            }
+            LeaveCriticalSection(&g_net_cs);
         }
         if (hConn) WinHttpCloseHandle(hConn);
         WinHttpCloseHandle(hSess);
@@ -1122,15 +1155,21 @@ static bool pack_is_recorded_installed(const WCHAR *target_dir, const ManifestPa
 
     bool matched = false;
     char line[256];
+    bool first = true;
     while (fgets(line, sizeof(line), f)) {
-        size_t n = strlen(line);
-        while (n > 0 && (line[n - 1] == '\r' || line[n - 1] == '\n' || line[n - 1] == ' ')) line[--n] = 0;
-        if (_stricmp(line, want_exact) == 0) {
+        char *s = line;
+        if (first && (unsigned char)s[0] == 0xEF && (unsigned char)s[1] == 0xBB && (unsigned char)s[2] == 0xBF) {
+            s += 3;
+        }
+        first = false;
+        size_t n = strlen(s);
+        while (n > 0 && (s[n - 1] == '\r' || s[n - 1] == '\n' || s[n - 1] == ' ')) s[--n] = 0;
+        if (_stricmp(s, want_exact) == 0) {
             matched = true;
             break;
         }
         /* Backward compatibility: accept legacy id-only entry for static assets_01..06 packs */
-        if (strncmp(pk->id, "assets_0", 8) == 0 && _stricmp(line, pk->id) == 0) {
+        if (strncmp(pk->id, "assets_0", 8) == 0 && _stricmp(s, pk->id) == 0) {
             matched = true;
             break;
         }
@@ -1139,13 +1178,52 @@ static bool pack_is_recorded_installed(const WCHAR *target_dir, const ManifestPa
     return matched;
 }
 
-static bool pack_marker_files_present(const WCHAR *target_dir, const ManifestPack *pk) {
+static bool has_exact_file_size(const WCHAR *dir, const WCHAR *rel, uint64_t expected) {
     WCHAR p[1024];
+    uint64_t sz = 0;
+    join_path_w(p, _countof(p), dir, rel);
+    return get_file_size_w(p, &sz) && sz == expected;
+}
+
+static int count_files_up_to(const WCHAR *dir, int limit) {
+    int count = 0;
+    WCHAR pat[1024];
+    join_path_w(pat, _countof(pat), dir, L"*");
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileW(pat, &fd);
+    if (h == INVALID_HANDLE_VALUE) return 0;
+    do {
+        if (wcscmp(fd.cFileName, L".") == 0 || wcscmp(fd.cFileName, L"..") == 0) continue;
+        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+            WCHAR sub[1024];
+            join_path_w(sub, _countof(sub), dir, fd.cFileName);
+            count += count_files_up_to(sub, limit - count);
+        } else {
+            count++;
+        }
+        if (count >= limit) break;
+    } while (FindNextFileW(h, &fd));
+    FindClose(h);
+    return count;
+}
+
+static bool core_data_v102_files_intact(const WCHAR *target_dir) {
+    return has_exact_file_size(target_dir, L"muramasa_2k.manifest", CORE_MANIFEST_EXACT_SZ) &&
+           has_exact_file_size(target_dir, L"muramasa_videos.manifest", VIDEO_MANIFEST_EXACT_SZ) &&
+           has_exact_file_size(target_dir, L"hd_assets\\scripts\\function.nut", SCRIPT_FUNC_EXACT_SZ) &&
+           has_exact_file_size(target_dir, L"hd_assets\\overrides\\ui\\title\\photo.png", OVERRIDE_PHOTO_EXACT_SZ) &&
+           has_exact_file_size(target_dir, L"hd_assets\\images\\ui\\telop\\tp_\x9280\x661F\x53F7\x306E\x5504" L"25.png", POEM25_EXACT_SZ);
+}
+
+static bool pack_marker_files_present(const WCHAR *target_dir, const ManifestPack *pk, bool deep) {
+    WCHAR p[1024];
+    uint64_t sz = 0;
     if (strcmp(pk->id, "core_patch") == 0) {
         join_path_w(p, _countof(p), target_dir, L"d3d11.dll");
-        return file_exists_w(p);
+        return deep ? (get_file_size_w(p, &sz) && sz >= 200000ULL) : file_exists_w(p);
     }
     if (strcmp(pk->id, "core_data_v102") == 0) {
+        if (deep) return core_data_v102_files_intact(target_dir);
         join_path_w(p, _countof(p), target_dir, L"muramasa_2k.manifest");
         if (!file_exists_w(p)) return false;
         join_path_w(p, _countof(p), target_dir, L"hd_assets\\scripts\\function.nut");
@@ -1155,10 +1233,12 @@ static bool pack_marker_files_present(const WCHAR *target_dir, const ManifestPac
     }
     if (strcmp(pk->id, "assets_06_vid") == 0) {
         join_path_w(p, _countof(p), target_dir, L"hd_assets\\videos");
-        return dir_exists_w(p);
+        if (!dir_exists_w(p)) return false;
+        return deep ? (count_files_up_to(p, 70) >= 70) : true;
     }
     join_path_w(p, _countof(p), target_dir, L"hd_assets\\images");
-    return dir_exists_w(p);
+    if (!dir_exists_w(p)) return false;
+    return deep ? (count_files_up_to(p, 5000) >= 5000) : true;
 }
 
 static void record_pack_installed(const WCHAR *target_dir, const ManifestPack *pk) {
@@ -1348,12 +1428,20 @@ static bool do_install_or_verify(WorkerCtx *ctx, bool force_verify) {
 
     for (int i = 0; i < manifest.count; i++) {
         bool rec = pack_is_recorded_installed(ctx->target_dir, &manifest.packs[i]);
-        bool markers = pack_marker_files_present(ctx->target_dir, &manifest.packs[i]);
+        bool markers = pack_marker_files_present(ctx->target_dir, &manifest.packs[i], force_verify);
+
+        /* Zero-waste upgrade from v1.0.2: if all core_data_v102 files match exact sizes, skip re-downloading 75 MiB */
+        if (!rec && strcmp(manifest.packs[i].id, "core_data_v102") == 0 && core_data_v102_files_intact(ctx->target_dir)) {
+            record_pack_installed(ctx->target_dir, &manifest.packs[i]);
+            rec = true;
+            markers = true;
+        }
+
         if (rec) any_installed_before = true;
 
         if (force_verify) {
-            /* Verify/Repair: re-fetch any pack whose hash isn't recorded or whose marker files are missing */
-            need_pack[i] = (!rec || !markers);
+            /* In Verify / Repair mode, always re-verify the tiny (~315 KB) core_patch DLL + deep-checked packs */
+            need_pack[i] = (!rec || !markers || strcmp(manifest.packs[i].id, "core_patch") == 0);
         } else {
             need_pack[i] = (!rec || !markers);
         }
@@ -1772,7 +1860,8 @@ static bool preflight_and_launch_worker(HWND hwnd, OperationMode mode) {
     InterlockedExchange(&g_cancel, 0);
     InterlockedExchange(&g_busy, 1);
     set_controls_busy(hwnd, true);
-    SendDlgItemMessageW(hwnd, IDC_PROGRESS, PBM_SETPOS, 0, 0);
+    g_progress_val = 0;
+    InvalidateRect(GetDlgItem(hwnd, IDC_PROGRESS), NULL, FALSE);
 
     g_worker_thread = CreateThread(NULL, 0, worker_proc, &g_ctx, 0, NULL);
     if (!g_worker_thread) {
@@ -1849,6 +1938,7 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         h = CreateWindowW(L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP | ES_AUTOHSCROLL,
                           dpi_s(22), dpi_s(80), dpi_s(504), dpi_s(28), hwnd, (HMENU)IDC_EDIT_PATH, NULL, NULL);
         SendMessageW(h, WM_SETFONT, (WPARAM)g_font_ui, TRUE);
+        SendMessageW(h, EM_SETLIMITTEXT, PATH_CAP - 1, 0);
 
         h = CreateWindowW(L"BUTTON", L"Browse...", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
                           dpi_s(536), dpi_s(80), dpi_s(102), dpi_s(28), hwnd, (HMENU)IDC_BTN_BROWSE, NULL, NULL);
@@ -1869,10 +1959,9 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         create_labeled_checkbox(hwnd, IDC_CHK_BORDERLESS, IDC_LBL_BORDERLESS, L"2560x1440 Borderless Mode", 24, 204, 210);
         create_labeled_checkbox(hwnd, IDC_CHK_SKIPINTRO,  IDC_LBL_SKIPINTRO,  L"Skip Intro Movie",         236, 204, 185);
 
-        /* Progress & Status */
-        h = CreateWindowW(PROGRESS_CLASSW, NULL, WS_CHILD | WS_VISIBLE | PBS_SMOOTH,
-                          dpi_s(22), dpi_s(244), dpi_s(616), dpi_s(20), hwnd, (HMENU)IDC_PROGRESS, NULL, NULL);
-        SendMessageW(h, PBM_SETRANGE32, 0, 1000);
+        /* Dark custom-painted crimson progress bar */
+        CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_OWNERDRAW,
+                      dpi_s(22), dpi_s(244), dpi_s(616), dpi_s(20), hwnd, (HMENU)IDC_PROGRESS, NULL, NULL);
 
         h = CreateWindowW(L"STATIC", L"Ready. Select your game folder and click Install / Update Patch.", WS_CHILD | WS_VISIBLE | SS_ENDELLIPSIS,
                           dpi_s(22), dpi_s(272), dpi_s(616), dpi_s(20), hwnd, (HMENU)IDC_STATUS_TEXT, NULL, NULL);
@@ -1931,6 +2020,39 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 
     case WM_DRAWITEM: {
         DRAWITEMSTRUCT *dis = (DRAWITEMSTRUCT *)lp;
+        if (dis->CtlID == IDC_PROGRESS) {
+            RECT rc = dis->rcItem;
+            HBRUSH bg = CreateSolidBrush(CLR_SURFACE);
+            FillRect(dis->hDC, &rc, bg);
+            DeleteObject(bg);
+
+            int fill_w = MulDiv(rc.right - rc.left - 2, g_progress_val, 1000);
+            if (fill_w > 0) {
+                RECT fill = { rc.left + 1, rc.top + 1, rc.left + 1 + fill_w, rc.bottom - 1 };
+                HBRUSH red = CreateSolidBrush(CLR_CRIMSON);
+                FillRect(dis->hDC, &fill, red);
+                DeleteObject(red);
+            }
+
+            HPEN pen = CreatePen(PS_SOLID, 1, CLR_BTN_BORDER);
+            HPEN oldp = (HPEN)SelectObject(dis->hDC, pen);
+            HBRUSH oldb = (HBRUSH)SelectObject(dis->hDC, GetStockObject(NULL_BRUSH));
+            Rectangle(dis->hDC, rc.left, rc.top, rc.right, rc.bottom);
+            SelectObject(dis->hDC, oldb);
+            SelectObject(dis->hDC, oldp);
+            DeleteObject(pen);
+
+            if (g_progress_val > 0) {
+                WCHAR pbuf[16];
+                _snwprintf(pbuf, _countof(pbuf), L"%d%%", g_progress_val / 10);
+                SetBkMode(dis->hDC, TRANSPARENT);
+                SetTextColor(dis->hDC, RGB(255, 255, 255));
+                HFONT oldf = (HFONT)SelectObject(dis->hDC, g_font_small);
+                DrawTextW(dis->hDC, pbuf, -1, &rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+                SelectObject(dis->hDC, oldf);
+            }
+            return TRUE;
+        }
         if (dis->CtlType != ODT_BUTTON) break;
         bool disabled = (dis->itemState & ODS_DISABLED) != 0;
         bool pressed  = (dis->itemState & ODS_SELECTED) != 0;
@@ -2016,6 +2138,19 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             if (chk && IsWindowEnabled(chk)) SendMessageW(chk, BM_CLICK, 0, 0);
             return 0;
         }
+        if (id >= IDC_CHK_ENABLE2K && id <= IDC_CHK_SKIPINTRO && code == BN_CLICKED && !InterlockedCompareExchange(&g_busy, 0, 0)) {
+            WCHAR dir[PATH_CAP] = L"", ini_p[1024];
+            GetDlgItemTextW(hwnd, IDC_EDIT_PATH, dir, _countof(dir));
+            trim_trailing_slashes(dir);
+            join_path_w(ini_p, _countof(ini_p), dir, L"muramasa_2k.ini");
+            if (file_exists_w(ini_p)) {
+                IniOptions o;
+                read_checkboxes(hwnd, &o);
+                apply_ini_options(dir, &o, NULL);
+                SetDlgItemTextW(hwnd, IDC_DETAIL_TEXT, L"Saved setting to muramasa_2k.ini.");
+            }
+            return 0;
+        }
         if (id == IDC_EDIT_PATH && code == EN_CHANGE) {
             WCHAR dir[MAX_PATH] = L"";
             GetDlgItemTextW(hwnd, IDC_EDIT_PATH, dir, _countof(dir));
@@ -2047,6 +2182,7 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         }
         if (id == IDC_BTN_CANCEL && code == BN_CLICKED) {
             InterlockedExchange(&g_cancel, 1);
+            abort_active_request();
             SetDlgItemTextW(hwnd, IDC_STATUS_TEXT, L"Cancelling and cleaning up temporary files...");
             EnableWindow(GetDlgItem(hwnd, IDC_BTN_CANCEL), FALSE);
             return 0;
@@ -2102,7 +2238,10 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         return 0;
     }
     case WM_APP_PROGRESS: {
-        SendDlgItemMessageW(hwnd, IDC_PROGRESS, PBM_SETPOS, wp, 0);
+        g_progress_val = (int)wp;
+        if (g_progress_val < 0) g_progress_val = 0;
+        if (g_progress_val > 1000) g_progress_val = 1000;
+        InvalidateRect(GetDlgItem(hwnd, IDC_PROGRESS), NULL, FALSE);
         return 0;
     }
     case WM_APP_UPDATE_CHECK: {
@@ -2138,6 +2277,7 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                 return 0;
             }
             InterlockedExchange(&g_cancel, 1);
+            abort_active_request();
             if (g_worker_thread) {
                 WaitForSingleObject(g_worker_thread, 5000);
                 CloseHandle(g_worker_thread);
@@ -2164,6 +2304,7 @@ static LRESULT CALLBACK main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nShowCmd) {
     (void)hPrev; (void)lpCmdLine;
     InitializeCriticalSection(&g_log_cs);
+    InitializeCriticalSection(&g_net_cs);
     CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
 
     INITCOMMONCONTROLSEX icc = { sizeof(icc), ICC_PROGRESS_CLASS | ICC_STANDARD_CLASSES };
@@ -2198,17 +2339,23 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nShowC
     }
 
     if (cli_silent) {
+        if (AttachConsole(ATTACH_PARENT_PROCESS)) {
+            freopen("CONOUT$", "w", stdout);
+            freopen("CONOUT$", "w", stderr);
+        }
         if (!g_ctx.target_dir[0]) auto_detect_game_dir_w(g_ctx.target_dir, _countof(g_ctx.target_dir));
         WCHAR err[512];
         if (!validate_game_dir_w(g_ctx.target_dir, g_ctx.exe_name, _countof(g_ctx.exe_name), &g_ctx.is_gog, err, _countof(err))) {
             fwprintf(stderr, L"ERROR: %ls\n", err);
             CoUninitialize();
+            DeleteCriticalSection(&g_net_cs);
             DeleteCriticalSection(&g_log_cs);
             return 1;
         }
         if (is_process_running_w(L"muramasa_en.exe") || is_process_running_w(L"muramasa_en_GOG.exe")) {
             fwprintf(stderr, L"ERROR: Game is currently running.\n");
             CoUninitialize();
+            DeleteCriticalSection(&g_net_cs);
             DeleteCriticalSection(&g_log_cs);
             return 1;
         }
@@ -2219,6 +2366,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nShowC
             if (!get_file_size_w(cg_p, &cg_sz) || cg_sz < GOG_18PLUS_CG_NPK_MIN) {
                 fwprintf(stderr, L"ERROR: GOG 18+ restoration patch required before installing HD Patch.\n");
                 CoUninitialize();
+                DeleteCriticalSection(&g_net_cs);
                 DeleteCriticalSection(&g_log_cs);
                 return 1;
             }
@@ -2231,6 +2379,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nShowC
         int rc = g_ctx.ok ? 0 : 1;
         if (!g_ctx.ok && g_ctx.error_msg[0]) fwprintf(stderr, L"ERROR: %ls\n", g_ctx.error_msg);
         CoUninitialize();
+        DeleteCriticalSection(&g_net_cs);
         DeleteCriticalSection(&g_log_cs);
         return rc;
     }
@@ -2275,6 +2424,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nShowC
     }
 
     CoUninitialize();
+    DeleteCriticalSection(&g_net_cs);
     DeleteCriticalSection(&g_log_cs);
     return (int)msg.wParam;
 }

@@ -201,6 +201,18 @@
       touch-action: pan-y;
       cursor: ew-resize;
     }
+    .compare-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      aspect-ratio: auto;
+      border: 0;
+      background: #000000;
+    }
+    .compare-stage:fullscreen img,
+    .compare-stage:fullscreen video {
+      object-fit: contain;
+    }
     .compare-stage.is-zoomed {
       touch-action: none;
     }
@@ -447,6 +459,7 @@
           <span class="scene-meta" id="scene-title">01. Tsurugi Armor CG</span>
         </div>
         <div class="scene-nav-group">
+          <button class="btn" id="btn-fullscreen" type="button" aria-label="Toggle fullscreen comparison">Fullscreen</button>
           <button class="btn" id="btn-copy-link" type="button" aria-label="Copy shareable link to this scene">Copy Link</button>
         </div>
       </div>
@@ -545,6 +558,7 @@
     const btnMute = document.getElementById('btn-mute');
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
     const btnCopyLink = document.getElementById('btn-copy-link');
     const sceneCounter = document.getElementById('scene-counter');
     const sceneTitleEl = document.getElementById('scene-title');
@@ -559,8 +573,9 @@
     const caption = document.getElementById('scene-caption');
 
     let pct = 50;
-    let dragMode = null; // 'split' | 'pan' | null
+    let dragMode = null; // 'split' | 'pan' | 'pinch' | 'touch-pending' | null
     let panStart = { x: 0, y: 0, px: 0, py: 0 };
+    let touchOrigin = { x: 0, y: 0, pointerId: -1 };
     let zoom = 1;
     let panX = 0;
     let panY = 0;
@@ -794,6 +809,24 @@
     btnPrev.addEventListener('click', () => selectSceneByIndex(activeIdx - 1));
     btnNext.addEventListener('click', () => selectSceneByIndex(activeIdx + 1));
 
+    if (!document.fullscreenEnabled) {
+      btnFullscreen.classList.add('is-hidden');
+    } else {
+      btnFullscreen.addEventListener('click', () => {
+        if (document.fullscreenElement === stage) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          stage.requestFullscreen().catch(() => {});
+        }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = document.fullscreenElement === stage;
+        btnFullscreen.textContent = isFs ? 'Exit Fullscreen' : 'Fullscreen';
+        btnFullscreen.setAttribute('aria-pressed', String(isFs));
+        applyZoomTransform();
+      });
+    }
+
     btnCopyLink.addEventListener('click', async () => {
       const url = `${location.origin}${location.pathname}#${scenes[activeIdx].id}`;
       try {
@@ -845,6 +878,19 @@
       strong.textContent = sc.title;
       btn.appendChild(strong);
       btn.addEventListener('click', () => selectSceneByIndex(idx));
+      btn.addEventListener('keydown', e => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = (idx + 1) % scenes.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + scenes.length) % scenes.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = scenes.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          selectSceneByIndex(next);
+          const allTabs = tabsEl.querySelectorAll('.tab-btn');
+          if (allTabs[next]) allTabs[next].focus();
+        }
+      });
       tabsEl.appendChild(btn);
     });
 
@@ -896,6 +942,11 @@
 
       const rect = stage.getBoundingClientRect();
       const splitPx = rect.left + (pct / 100) * rect.width;
+      if (e.pointerType === 'touch' && zoom <= 1.001) {
+        dragMode = 'touch-pending';
+        touchOrigin = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+        return;
+      }
       try { stage.setPointerCapture(e.pointerId); } catch {}
       if (activeType === 'image' && zoom > 1.001 && Math.abs(e.clientX - splitPx) > 28) {
         dragMode = 'pan';
@@ -915,6 +966,19 @@
       if (dragMode === 'pinch' && activePointers.size === 2) {
         const g = getPinchGeometry();
         setZoom(pinchStartZoom * (g.dist / pinchStartDist), g.cx, g.cy);
+        return;
+      }
+      if (dragMode === 'touch-pending' && e.pointerId === touchOrigin.pointerId) {
+        const dx = Math.abs(e.clientX - touchOrigin.x);
+        const dy = Math.abs(e.clientY - touchOrigin.y);
+        if (dx < 8 && dy < 8) return;
+        if (dx > dy) {
+          dragMode = 'split';
+          try { stage.setPointerCapture(e.pointerId); } catch {}
+          updateFromClientX(e.clientX);
+        } else {
+          dragMode = null;
+        }
         return;
       }
       if (dragMode === 'split') {
@@ -962,7 +1026,7 @@
       else if (e.key === ']') selectSceneByIndex(activeIdx + 1);
       else if (activeType === 'image' && (e.key === '+' || e.key === '=')) setZoom(zoom + 0.5);
       else if (activeType === 'image' && e.key === '-') setZoom(zoom - 0.5);
-      else if (activeType === 'image' && e.key === '0') setZoom(1);
+      else if (activeType === 'image' && (e.key === '0' || e.key === 'Escape')) setZoom(1);
     });
   </script>
 </body>
