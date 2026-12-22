@@ -1,0 +1,102 @@
+name: Validate Release & Build Installer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-manifest-and-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifest, URLs, showcase assets, and RC version
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request, zipfile, io
+
+          # 1. Validate release_manifest.json schema
+          with open("release_manifest.json", encoding="utf-8") as f:
+              manifest = json.load(f)
+
+          ver = manifest.get("patch_version", "")
+          assert re.fullmatch(r"\d+\.\d+\.\d+", ver), f"Invalid patch_version: {ver!r}"
+          packs = manifest.get("packs")
+          assert isinstance(packs, list) and len(packs) > 0, "packs must be a non-empty list"
+
+          seen_ids = set()
+          for pk in packs:
+              for k in ("id", "name", "url", "size", "sha256"):
+                  assert k in pk, f"Missing key {k} in pack {pk}"
+              assert pk["id"] not in seen_ids, f"Duplicate pack id: {pk['id']}"
+              seen_ids.add(pk["id"])
+              assert isinstance(pk["size"], int) and pk["size"] > 0
+              assert re.fullmatch(r"[0-9a-f]{64}", pk["sha256"]), f"Invalid sha256 for {pk['id']}"
+
+              # 2. HEAD-check every asset URL against declared byte size (no full 8GB downloads)
+              req = urllib.request.Request(pk["url"], method="HEAD", headers={"User-Agent": "MuramasaCI/1.0"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  cl = int(resp.headers.get("Content-Length", "-1"))
+                  assert cl == pk["size"], f"{pk['id']}: Content-Length {cl} != declared {pk['size']}"
+              print(f"[OK] HEAD {pk['id']} ({pk['size']:,} bytes)")
+
+              # 3. For small core packs (<= 100 MiB), verify 100% ZIP_STORED + valid UTF-8 filenames
+              if pk["id"].startswith("core_") and pk["size"] <= 100 * 1024 * 1024:
+                  req_get = urllib.request.Request(pk["url"], headers={"User-Agent": "MuramasaCI/1.0"})
+                  with urllib.request.urlopen(req_get, timeout=120) as resp:
+                      blob = resp.read()
+                  assert len(blob) == pk["size"]
+                  with zipfile.ZipFile(io.BytesIO(blob)) as zf:
+                      for info in zf.infolist():
+                          assert info.compress_type == zipfile.ZIP_STORED, f"{pk['id']}:{info.filename} is compressed ({info.compress_type})"
+                          info.filename.encode("utf-8")
+                          assert not info.filename.startswith(("/", "\\")) and ".." not in info.filename.replace("\\", "/").split("/")
+                  print(f"[OK] ZIP_STORED UTF-8 verified for {pk['id']} ({len(zf.infolist())} entries)")
+
+          # 4. Verify all showcase assets referenced in index.html exist on disk
+          html = open("index.html", encoding="utf-8").read()
+          scenes = re.findall(r"\{\s*id:\s*'([^']+)',\s*type:\s*'([^']+)'", html)
+          assert len(scenes) > 0, "No scenes parsed from index.html"
+          for sid, stype in scenes:
+              ext = "mp4" if stype == "video" else "webp"
+              for suf in ("before", "after"):
+                  p = os.path.join("showcase_assets", f"{sid}_{suf}.{ext}")
+                  assert os.path.isfile(p), f"Missing showcase asset: {p}"
+          for extra in ("showcase_assets/og_banner.jpg", "showcase_assets/mvop_poster.webp", "favicon.ico", "showcase.html"):
+              assert os.path.isfile(extra), f"Missing site asset: {extra}"
+          print(f"[OK] Showcase verified ({len(scenes)} scenes + OG/poster/favicon)")
+
+          # 5. Verify installer_src/patch_installer.rc FileVersion matches release_manifest.json
+          rc = open("installer_src/patch_installer.rc", encoding="utf-8").read()
+          m_fv = re.search(r'VALUE\s+"FileVersion",\s*"(\d+\.\d+\.\d+)\.0\\0"', rc)
+          m_pv = re.search(r'VALUE\s+"ProductVersion",\s*"(\d+\.\d+\.\d+)\.0\\0"', rc)
+          assert m_fv and m_fv.group(1) == ver, f"RC FileVersion mismatch vs {ver}"
+          assert m_pv and m_pv.group(1) == ver, f"RC ProductVersion mismatch vs {ver}"
+          print(f"[OK] RC FileVersion/ProductVersion matches release_manifest.json ({ver})")
+          PY
+
+  build-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.14.1
+
+      - name: Build Install_Muramasa_HD_Patch.exe
+        shell: pwsh
+        run: |
+          & .\installer_src\build.ps1 -OutExe .\Install_Muramasa_HD_Patch.exe
+          $vi = (Get-Item .\Install_Muramasa_HD_Patch.exe).VersionInfo
+          Write-Host "PE FileVersion: $($vi.FileVersion)"
+
+      - name: Upload built installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Install_Muramasa_HD_Patch
+          path: Install_Muramasa_HD_Patch.exe
