@@ -3,2957 +3,967 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Full Metal Daemon Muramasa HD Patch</title>
-  <meta name="description" content="Full Metal Daemon Muramasa (Soukou Akki Muramasa) HD Patch — 1440p upscaled artwork, cutscenes, sharp HD fonts, and 4 GiB crash fix for JAST USA &amp; GOG PC versions.">
+  <title>Full Metal Daemon Muramasa HD Patch — Interactive Before &amp; After Showcase</title>
+  <meta name="description" content="Compare Original (1024x576) vs HD Remaster (2560x1440) artwork, sprites, UI fonts, and opening movie for the Full Metal Daemon Muramasa (Soukou Akki Muramasa) HD Patch for JAST USA &amp; GOG.">
   <link rel="canonical" href="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Full Metal Daemon Muramasa HD Patch">
-  <meta property="og:description" content="1440p HD remaster patch for Full Metal Daemon Muramasa (JAST USA &amp; GOG) with 5,460 upscaled CGs/sprites, 78 HD cutscenes, crisp fonts, and 4GB crash fix.">
+  <meta property="og:title" content="Full Metal Daemon Muramasa HD Patch — Interactive Showcase">
+  <meta property="og:description" content="Interactive before/after slider and zoom comparison for the Full Metal Daemon Muramasa HD Patch (1440p CGs, cutscenes, sharp HD fonts, 4GB crash fix for JAST USA &amp; GOG).">
   <meta property="og:url" content="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/">
-  <meta property="og:image" content="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase_assets/cover_banner.webp">
+  <meta property="og:image" content="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase_assets/og_banner.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Global Hack Map typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Martian+Mono:wght@400;500;600;700&family=Mona+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-  <!-- Self-hosted local fonts -->
+  <meta name="twitter:title" content="Full Metal Daemon Muramasa HD Patch — Interactive Showcase">
+  <meta name="twitter:description" content="Interactive 1440p HD vs original 576p comparison for Full Metal Daemon Muramasa (JAST USA &amp; GOG).">
+  <meta name="twitter:image" content="https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase_assets/og_banner.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Full Metal Daemon Muramasa HD Patch",
+    "alternateName": "Soukou Akki Muramasa HD Patch",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "url": "https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/",
+    "downloadUrl": "https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/latest",
+    "image": "https://ggouda.github.io/Full-Metal-Daemon-Muramasa-HD-Patch/showcase_assets/og_banner.jpg",
+    "description": "HD remaster patch for Full Metal Daemon Muramasa (JAST USA and GOG PC versions) featuring 5,460 upscaled 2560x1440 CGs and backgrounds, 78 HD cutscenes, crisp dialogue fonts, and a 4 GiB LAA crash fix.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <style>
-    @font-face {
-      font-family: 'DisplayFont';
-      src: url('./fonts/display.woff2') format('woff2');
-      font-weight: 600 800;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'TextFont';
-      src: url('./fonts/text.woff2') format('woff2');
-      font-weight: 400 600;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'MonoFont';
-      src: url('./fonts/mono.woff2') format('woff2');
-      font-weight: 400 700;
-      font-display: swap;
-    }
-
     :root {
-      /* Complete Black (globalhackmap design language) */
+      color-scheme: dark;
       --bg: #000000;
-      --bg-surface: #0a0a0a;
-      --bg-surface-hover: #121212;
-      --bg-surface-2: #141414;
-      --bg-surface-3: #1c1c1c;
-      --bg-card: #080808;
-      --bg-card-hover: #121212;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-light: rgba(255, 255, 255, 0.14);
-      --border-focus: #5ec8ff;
-
-      /* High-Precision Cyber Accents (cool only) */
-      --cyan: #5ec8ff;
-      --cyan-subtle: rgba(94, 200, 255, 0.12);
-      --cyan-border: rgba(94, 200, 255, 0.35);
-      --cyan-glow: rgba(94, 200, 255, 0.25);
-
-      /* Semantic Status Colors (globalhackmap palette) */
-      --status-pass: #6ee7a8;
-      --status-pass-bg: rgba(110, 231, 168, 0.12);
-      --status-pass-border: rgba(110, 231, 168, 0.35);
-
-      --status-marginal: #ffb547;
-      --status-marginal-bg: rgba(255, 181, 71, 0.12);
-      --status-marginal-border: rgba(255, 181, 71, 0.35);
-
-      --status-review: #a78bfa;
-      --status-review-bg: rgba(167, 139, 250, 0.14);
-      --status-review-border: rgba(167, 139, 250, 0.4);
-
-      --status-warn: #f43f5e;
-      --status-warn-bg: rgba(244, 63, 94, 0.14);
-      --status-warn-border: rgba(244, 63, 94, 0.4);
-
-      --status-fail: #ff4a3d;
-      --status-fail-bg: rgba(255, 74, 61, 0.14);
-      --status-fail-border: rgba(255, 74, 61, 0.4);
-
-      --status-flagged: #ec4899;
-      --status-flagged-bg: rgba(236, 72, 153, 0.16);
-      --status-flagged-border: rgba(236, 72, 153, 0.45);
-
-      /* Typography & Text */
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --text-dim: #71717a;
-
-      --font-display: 'Hubot Sans', 'DisplayFont', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-text: 'Mona Sans', 'TextFont', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: 'Martian Mono', 'MonoFont', 'Consolas', 'Courier New', monospace;
-
-      --card-min-width: 300px;
-      --radius: 10px;
-      --radius-pill: 9999px;
+      --surface: #0a0a0a;
+      --surface-hi: #141414;
+      --border: #262626;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --crimson: #dc2626;
+      --crimson-hi: #ef4444;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--crimson); color: #ffffff; }
     body {
-      font-family: var(--font-text);
-      font-size: 13px;
-      line-height: 1.45;
       background: var(--bg);
       color: var(--text);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
       min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
-
-    /* Accessibility focus */
     :focus-visible {
-      outline: 2px solid var(--border-focus);
+      outline: 2px solid var(--crimson-hi);
       outline-offset: 2px;
     }
+    .top-accent {
+      height: 3px;
+      background: var(--crimson);
+      width: 100%;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      max-width: 68ch;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #121212;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #1c1c1c; border-color: #404040; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--crimson);
+      border-color: var(--crimson-hi);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #b91c1c; }
 
-    /* Motion preferences */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    header > div { min-width: 0; }
+    .tab-btn {
+      min-width: 0;
+      overflow-wrap: break-word;
+      text-align: left;
+      padding: 11px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover {
+      border-color: #404040;
+      background: var(--surface-hi);
+    }
+    .tab-btn strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      border-color: var(--crimson);
+      background: #140808;
+    }
+
+    .scene-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .scene-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scene-nav .btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+    .scene-meta {
+      font-size: 0.875rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .scene-counter {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050505;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .compare-stage.is-zoomed {
+      touch-action: none;
+    }
+    .compare-stage img,
+    .compare-stage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-stage img {
+      transform-origin: center center;
+      will-change: transform;
+      transition: opacity 0.15s ease-out;
+    }
+    .compare-stage.is-loading img {
+      opacity: 0.45;
+    }
+    .stage-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(5, 5, 5, 0.55);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top-color: var(--crimson-hi);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .layer-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .img-before-wrap,
+    .vid-before {
+      clip-path: inset(0 50% 0 0);
+    }
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .zoom-btn {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .zoom-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson-hi);
+      color: #ffffff;
+    }
+    .zoom-readout {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .is-hidden { display: none !important; }
+    .slider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      z-index: 8;
+      background: var(--crimson-hi);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 9;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      background: var(--crimson);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      pointer-events: none;
+    }
+    .video-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .video-controls .btn {
+      padding: 7px 14px;
+      font-size: 0.8rem;
+    }
+    .video-controls input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+    }
+    .timecode {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      min-width: 96px;
+      text-align: right;
+    }
+    .label-pill {
+      position: absolute;
+      top: 12px;
+      z-index: 10;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      background: rgba(10, 10, 12, 0.88);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+    .label-before { left: 12px; color: #d4d4d8; }
+    .label-after  { right: 12px; color: #ffffff; border-color: var(--crimson); }
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      max-width: 340px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+    .noscript-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--crimson);
+    }
+    .noscript-box p { margin-bottom: 12px; color: var(--text); }
+    .noscript-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .noscript-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 20px 14px 48px; }
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tab-btn { padding: 9px 10px; }
+      .tab-btn strong { font-size: 0.82rem; }
+      .label-pill { top: 8px; padding: 4px 8px; font-size: 0.64rem; }
+      .label-before { left: 8px; }
+      .label-after { right: 8px; }
+      .slider-handle { width: 34px; height: 34px; font-size: 14px; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, ::before, ::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
     }
-
-    /* COMPACT HERO BAND (~145px) */
-    .top-command-band {
-      position: relative;
-      background: #000000;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 24px 8px;
-      z-index: 40;
-    }
-
-    /* Row 1: Header + System Chips + Storage + Live Status */
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      min-height: 32px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-katana-icon {
-      color: var(--cyan);
-    }
-
-    .system-chips {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sys-chip {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      color: var(--text-dim);
-    }
-    .sys-chip strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .header-right-telemetry {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-left: auto;
-    }
-
-    /* Storage telemetry */
-    .storage-summary {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-surface);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
-    .storage-summary strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    /* Live Status Pill */
-    .live-status-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-dim);
-      transition: background 0.3s;
-    }
-    .pulse-dot.fresh {
-      background: var(--status-pass);
-      box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.55);
-      animation: livePulse 2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
-    }
-    .pulse-dot.stale {
-      background: var(--status-marginal);
-      box-shadow: 0 0 6px var(--status-marginal);
-    }
-    .pulse-dot.offline {
-      background: var(--status-fail);
-    }
-
-    @keyframes livePulse {
-      0% { box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.6); }
-      70% { box-shadow: 0 0 0 6px rgba(110, 231, 168, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(110, 231, 168, 0); }
-    }
-
-    .panic-hint {
-      font-size: 11px;
-      color: var(--text-dim);
-    }
-
-    /* Tactile press feedback (globalhackmap @utility press) */
-    .press, .cat-tab-btn, .lb-mode-btn, .btn-action, .drawer-toggle-btn, .card-icon-btn, .lb-nav-btn {
-      transition-property: transform, background-color, color, border-color, box-shadow;
-      transition-duration: 160ms;
-      transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .press:active, .cat-tab-btn:active, .lb-mode-btn:active, .btn-action:active, .drawer-toggle-btn:active, .card-icon-btn:active, .lb-nav-btn:active {
-      transform: scale(0.96) !important;
-    }
-    .panic-hint kbd {
-      background: #141414;
-      border: 1px solid var(--border-light);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--text);
-      font-family: var(--font-mono);
-    }
-
-    .drawer-toggle-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      padding: 4px 12px;
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--text-dim);
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .drawer-toggle-btn:hover {
-      border-color: var(--border-light);
-      color: var(--text);
-      background: var(--bg-surface-hover);
-    }
-    .drawer-toggle-btn.active {
-      background: var(--cyan-subtle);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* Row 2: Hero Progress + Segmented Bar */
-    .hero-progress-row {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 16px;
-      margin-top: 8px;
-    }
-
-    .hero-metric-group {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .hero-big-percent {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      color: #ffffff;
-      line-height: 1;
-    }
-    .hero-big-percent span.unit {
-      font-size: 16px;
-      color: var(--cyan);
-    }
-
-    .hero-counts-inline {
-      font-size: 12px;
-      color: var(--text-dim);
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .hero-counts-inline strong {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--text);
-    }
-    .stat-pass { color: var(--status-pass); }
-    .stat-marginal { color: var(--status-marginal); }
-    .stat-review { color: var(--status-review); }
-    .stat-fail { color: var(--status-fail); }
-
-    /* Segmented Progress Track */
-    .segmented-progress-track {
-      height: 7px;
-      background: #141414;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      display: flex;
-      position: relative;
-    }
-
-    .seg-fill {
-      height: 100%;
-      transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .seg-fill.pass { background: linear-gradient(90deg, var(--cyan), var(--status-pass)); }
-    .seg-fill.marginal { background: var(--status-marginal); }
-    .seg-fill.review { background: var(--status-review); }
-
-    /* Shimmer effect while fresh */
-    .segmented-progress-track.fresh-shimmer::after {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%; width: 50%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-      animation: shimmerSweep 3.5s infinite;
-    }
-
-    @keyframes shimmerSweep {
-      0% { left: -100%; }
-      50%, 100% { left: 200%; }
-    }
-
-    /* COLLAPSIBLE TELEMETRY ROW (SPEED · QUALITY · ACTIVITY) */
-    .telemetry-drawer {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-      background: #050505;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .telemetry-drawer.open {
-      grid-template-rows: 1fr;
-    }
-    .telemetry-drawer-inner {
-      min-height: 0;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-      transition: padding 0.3s ease;
-    }
-    .telemetry-drawer.open .telemetry-drawer-inner {
-      padding: 14px 24px 16px;
-    }
-
-    .telem-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .telem-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .telem-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .telem-lead-val {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    .sparkline-svg {
-      width: 100%;
-      height: 55px;
-      overflow: visible;
-    }
-    .sparkline-path {
-      fill: none;
-      stroke: var(--cyan);
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .sparkline-area {
-      fill: url(#cyan-grad);
-    }
-
-    /* Time Histogram & Dynamic Buckets */
-    .time-histo-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 2px;
-    }
-    .time-filter-pills {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 4px;
-    }
-    .time-pill-btn {
-      font-size: 10px;
-      font-family: var(--font-mono);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 1px 6px;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-    .time-pill-btn.active {
-      background: var(--cyan-subtle);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .histo-svg {
-      width: 100%;
-      height: 55px;
-    }
-    .histo-bar {
-      fill: #1e293b;
-      transition: fill 0.2s, height 0.4s ease-out, y 0.4s ease-out;
-    }
-    .histo-bar:hover {
-      fill: var(--cyan);
-    }
-    .histo-bar.highlight {
-      fill: #334155;
-    }
-    .histo-text {
-      font-size: 9px;
-      font-family: var(--font-mono);
-      fill: var(--text-muted);
-      text-anchor: middle;
-    }
-    .histo-ref-line {
-      stroke: var(--status-marginal);
-      stroke-dasharray: 2 2;
-      stroke-width: 1;
-    }
-    .histo-ref-line.pass {
-      stroke: var(--status-pass);
-    }
-
-    /* Activity Stream */
-    .activity-stream-box {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      height: 120px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-right: 4px;
-    }
-    .act-line {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      color: var(--text-muted);
-      padding: 2px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-      animation: fadeInSlide 0.25s ease-out;
-    }
-    @keyframes fadeInSlide {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .act-time {
-      color: var(--text-dim);
-      flex-shrink: 0;
-    }
-    .act-tag {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .act-tag.pass { background: var(--status-pass); }
-    .act-tag.review { background: var(--status-review); }
-    .act-tag.marginal { background: var(--status-marginal); }
-    .act-tag.flag { background: var(--status-flagged); }
-
-    /* STICKY TOOLBAR */
-    .sticky-toolbar {
-      position: sticky;
-      top: 0;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 24px;
-      z-index: 35;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .toolbar-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Category Segmented Control */
-    .category-tabs-group {
-      display: flex;
-      align-items: center;
-      background: #000000;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .cat-tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 11.5px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .cat-tab-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .cat-tab-btn.active {
-      background: #1c1c1c;
-      color: #ffffff;
-      font-weight: 600;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-    }
-    .cat-tab-btn .tab-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-dim);
-    }
-    .cat-tab-btn.active .tab-count {
-      color: var(--cyan);
-    }
-    .cat-tab-btn.dimmed {
-      opacity: 0.45;
-    }
-
-    /* Search & Filters */
-    .search-box-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-icon-svg {
-      position: absolute;
-      left: 10px;
-      color: var(--text-dim);
-      pointer-events: none;
-    }
-    .search-input {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 5px 12px 5px 30px;
-      color: var(--text);
-      font-size: 11.5px;
-      width: 170px;
-      transition: border-color 0.2s, width 0.2s;
-    }
-    .search-input:focus {
-      border-color: var(--cyan);
-      width: 210px;
-      outline: none;
-    }
-
-    .toolbar-select {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 5px 12px;
-      color: var(--text);
-      font-size: 11.5px;
-      cursor: pointer;
-      outline: none;
-    }
-    .toolbar-select:focus {
-      border-color: var(--cyan);
-    }
-
-    .toolbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-left: auto;
-    }
-
-    /* Grid snap slider */
-    .grid-snap-control {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .grid-snap-slider {
-      width: 70px;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
-
-    .btn-action {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      border-radius: var(--radius-pill);
-      padding: 5px 12px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.16s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .btn-action:hover {
-      border-color: var(--border-light);
-      background: var(--bg-surface-hover);
-      color: var(--text);
-    }
-    .btn-action:active {
-      transform: scale(0.97);
-    }
-    .btn-action.active {
-      background: var(--cyan-subtle);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .btn-rerun-copy {
-      background: rgba(236, 72, 153, 0.12);
-      border: 1px solid var(--status-flagged-border);
-      color: var(--status-flagged);
-      font-weight: 600;
-    }
-    .btn-rerun-copy:hover {
-      background: rgba(236, 72, 153, 0.22);
-      color: #ffffff;
-    }
-
-    /* CARDS GRID: HERO OF THE PAGE */
-    main.cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
-      gap: 14px;
-      padding: 16px 24px 40px;
-      min-height: 400px;
-    }
-
-    /* CARD DESIGN: IMAGE-FIRST, 16:9 FIXED CROP */
-    .asset-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
-      animation: cardStagger 0.35s ease-out forwards;
-      animation-delay: calc(var(--stagger, 0) * 35ms);
-      opacity: 0;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    @keyframes cardStagger {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .asset-card:hover {
-      border-color: var(--border-light);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-    }
-    .asset-card.is-flagged {
-      border-color: var(--status-flagged);
-    }
-    .asset-card.new-arrival {
-      animation: cardStagger 0.35s ease-out forwards, arrivalPulse 2s ease-out;
-    }
-    @keyframes arrivalPulse {
-      0% { box-shadow: 0 0 0 2px var(--cyan); }
-      100% { box-shadow: none; }
-    }
-
-    /* Subtle Specular Glare Overlay for 3D Tilt */
-    .card-glare {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: inherit;
-      z-index: 10;
-      opacity: 0;
-      transition: opacity 0.25s ease-out;
-      mix-blend-mode: overlay;
-    }
-
-    /* Magnetic Action Buttons */
-    .btn-magnetic {
-      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2), background 0.15s, border-color 0.15s, color 0.15s;
-      will-change: transform;
-    }
-
-    .card-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background-color: #000000;
-    }
-
-    .card-thumb-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: filter 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .card-thumb-img.blurred {
-      filter: blur(22px) saturate(0.6) brightness(0.65);
-    }
-    .card-thumb-img.peeking {
-      filter: none !important;
-      transform: scale(1.02);
-    }
-    .asset-card:hover .card-thumb-img:not(.blurred) {
-      transform: scale(1.03);
-    }
-
-    /* Card Overlay Tags */
-    .card-top-overlay {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      z-index: 5;
-    }
-    .card-top-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      pointer-events: auto;
-    }
-    .card-cat-tag {
-      font-size: 10.5px;
-      font-family: var(--font-mono);
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .cat-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-    }
-
-    .badge-tier {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 3px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .badge-tier.pass {
-      background: var(--status-pass-bg);
-      border: 1px solid var(--status-pass-border);
-      color: var(--status-pass);
-    }
-    .badge-tier.review {
-      background: var(--status-review-bg);
-      border: 1px solid var(--status-review-border);
-      color: #c4b5fd;
-    }
-    .badge-tier.marginal {
-      background: var(--status-marginal-bg);
-      border: 1px solid var(--status-marginal-border);
-      color: #fde047;
-    }
-    .badge-tier.warn {
-      background: var(--status-warn-bg);
-      border: 1px solid var(--status-warn-border);
-      color: #fda4af;
-    }
-    .badge-tier.fail {
-      background: var(--status-fail-bg);
-      border: 1px solid var(--status-fail-border);
-      color: #fca5a5;
-    }
-
-    .card-overlay-actions {
-      display: flex;
-      gap: 5px;
-      pointer-events: auto;
-    }
-    .card-icon-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s;
-    }
-    .card-icon-btn:hover {
-      border-color: var(--cyan);
-      color: #ffffff;
-      transform: scale(1.1);
-    }
-    .card-icon-btn.is-active-flag {
-      background: rgba(236, 72, 153, 0.3);
-      border-color: var(--status-flagged);
-      color: var(--status-flagged);
-    }
-
-    /* Card Details Footer */
-    .card-content-area {
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      background: #090909;
-      border-top: 1px solid var(--border);
-    }
-
-    .card-filename-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .card-filename {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 190px;
-    }
-    .card-filename.obscured {
-      filter: blur(5px);
-      user-select: none;
-    }
-
-    .card-time-stat {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      flex-shrink: 0;
-    }
-
-    .card-meta-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-dim);
-    }
-
-    /* Mini PSNR Meter Bar */
-    .card-metrics-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    .metrics-dot {
-      opacity: 0.35;
-    }
-      visibility: hidden;
-      pointer-events: none;
-      transition: all 0.15s ease;
-      z-index: 20;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Empty state */
-    .empty-state-notice {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-    }
-    .empty-state-notice svg {
-      color: var(--text-dim);
-      margin-bottom: 12px;
-    }
-
-    /* Scroll sentinel */
-    #scroll-sentinel {
-      padding: 24px;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 12px;
-      font-family: var(--font-mono);
-    }
-
-    /* ADVANCED LIGHTBOX MODAL (Complete Black Theme) */
-    .lightbox-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.98);
-      backdrop-filter: blur(24px);
-      z-index: 100;
-      display: none;
-      flex-direction: column;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    .lightbox-modal.active {
-      display: flex;
-      opacity: 1;
-    }
-
-    .lightbox-bar-top {
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      background: rgba(5, 5, 5, 0.9);
-      backdrop-filter: blur(14px);
-      gap: 16px;
-    }
-
-    .lightbox-title-area {
-      display: flex;
-      flex-direction: column;
-    }
-    .lightbox-filename {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .lightbox-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    .lightbox-mode-switches {
-      display: flex;
-      background: #000000;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 3px;
-      gap: 2px;
-    }
-    .lb-mode-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .lb-mode-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .lb-mode-btn.active {
-      background: #1c1c1c;
-      color: var(--cyan);
-      font-weight: 600;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-    }
-
-    .lightbox-close-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 4px;
-      border-radius: 4px;
-      transition: color 0.15s;
-    }
-    .lightbox-close-btn:hover {
-      color: #ffffff;
-    }
-
-    /* Lightbox Viewport: Complete Black Cinema Void (No Checkerboard) */
-    .lightbox-stage-viewport {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      user-select: none;
-      background: #000000;
-    }
-    .lightbox-stage-viewport:active {
-      cursor: grabbing;
-    }
-
-    .lightbox-canvas-holder {
-      position: relative;
-      width: min(98vw, calc((100vh - 84px) * var(--canvas-aspect, 1.7777)));
-      height: min(calc(98vw / var(--canvas-aspect, 1.7777)), calc(100vh - 84px));
-      max-width: 99vw;
-      max-height: calc(100vh - 84px);
-      transform-origin: center center;
-      transition: transform 0.05s ease-out, width 0.2s ease, height 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95);
-      --split-pos: 50%;
-    }
-
-    /* Edge-to-edge Fill Screen Mode (zero empty void) */
-    .lightbox-canvas-holder.is-fill-screen {
-      width: 100vw !important;
-      height: calc(100vh - 80px) !important;
-      max-width: 100vw !important;
-      max-height: calc(100vh - 80px) !important;
-      border-radius: 0 !important;
-      border: none !important;
-    }
-    .lightbox-canvas-holder.is-fill-screen .lb-img-after,
-    .lightbox-canvas-holder.is-fill-screen .lb-img-before {
-      object-fit: cover !important;
-    }
-
-    .comp-mode-slider .lightbox-canvas-holder {
-      cursor: ew-resize;
-    }
-
-    .lb-img-after {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      user-select: none;
-    }
-
-    .lb-img-before {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      image-rendering: pixelated;
-      image-rendering: -moz-crisp-edges;
-      image-rendering: crisp-edges;
-      clip-path: inset(0 calc(100% - var(--split-pos, 50%)) 0 0);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* Slider divider line & handle */
-    .lb-slider-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: var(--split-pos, 50%);
-      width: 2px;
-      background: var(--cyan);
-      box-shadow: 0 0 12px rgba(94, 200, 255, 0.7);
-      pointer-events: none;
-      transform: translateX(-50%);
-      z-index: 10;
-    }
-
-    .lb-slider-handle {
-      position: absolute;
-      top: 50%;
-      left: var(--split-pos, 50%);
-      transform: translate(-50%, -50%);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #080808;
-      border: 2px solid var(--cyan);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      box-shadow: 0 0 16px rgba(94, 200, 255, 0.4);
-      font-size: 14px;
-      z-index: 11;
-    }
-
-    .lb-split-tag {
-      position: absolute;
-      top: 14px;
-      padding: 3px 8px;
-      font-size: 10px;
-      font-weight: 700;
-      border-radius: 6px;
-      backdrop-filter: blur(8px);
-      background: rgba(0, 0, 0, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      pointer-events: none;
-      z-index: 12;
-      font-family: var(--font-mono);
-      letter-spacing: 0.5px;
-    }
-    .lb-split-orig {
-      left: 14px;
-      color: var(--text-dim);
-    }
-    .lb-split-up {
-      right: 14px;
-      color: var(--cyan);
-      border-color: rgba(94, 200, 255, 0.3);
-    }
-
-    /* Side-by-side mode */
-    .comp-mode-side .lightbox-canvas-holder {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-    }
-    .comp-mode-side .lb-img-after {
-      max-width: 48vw;
-      max-height: calc(100vh - 90px);
-    }
-    .comp-mode-side .lb-img-before {
-      position: relative;
-      inset: auto;
-      max-width: 48vw;
-      max-height: calc(100vh - 90px);
-      width: auto;
-      height: auto;
-      clip-path: none;
-    }
-    .comp-mode-side .lb-slider-line,
-    .comp-mode-side .lb-slider-handle {
-      display: none;
-    }
-
-    /* Flicker mode */
-    .comp-mode-flicker .lb-slider-line,
-    .comp-mode-flicker .lb-slider-handle {
-      display: none;
-    }
-    .comp-mode-flicker .lb-img-before {
-      clip-path: none;
-      opacity: 0;
-      transition: opacity 0.12s ease;
-    }
-    .lightbox-stage-viewport.flicker-active .lb-img-before {
-      opacity: 1;
-    }
-
-    /* Navigation Arrows */
-    .lb-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(10, 10, 10, 0.75);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-      z-index: 30;
-    }
-    .lb-nav-btn:hover {
-      background: #1c1c1c;
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-    .lb-nav-prev { left: 16px; }
-    .lb-nav-next { right: 16px; }
-
-    /* Lightbox Footer */
-    .lightbox-bar-bottom {
-      padding: 10px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--border);
-      background: rgba(5, 5, 5, 0.9);
-      backdrop-filter: blur(14px);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-dim);
-    }
-    .lightbox-bar-bottom strong {
-      color: var(--text);
-    }
-
-    /* RESPONSIVE MOBILE TWEAKS (< 768px) */
-    @media (max-width: 768px) {
-      body { overflow-x: hidden; }
-      .top-command-band { padding: 8px 12px; }
-      .header-row { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .brand-group { width: 100%; justify-content: space-between; }
-      .header-right-telemetry { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 6px; }
-      .hero-progress-row { grid-template-columns: 1fr; gap: 6px; }
-      .hero-counts-inline { flex-wrap: wrap; font-size: 11px; }
-      .telemetry-drawer-inner { grid-template-columns: 1fr; padding: 10px 12px 14px; }
-      .sticky-toolbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
-      .toolbar-left { width: 100%; max-width: 100%; flex-wrap: wrap; gap: 6px; }
-      .category-tabs-group { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .cat-tab-btn { flex-shrink: 0; padding: 4px 8px; font-size: 11px; }
-      .toolbar-right { width: 100%; justify-content: space-between; margin-left: 0; flex-wrap: wrap; gap: 6px; }
-      .search-box-wrap { flex: 1; min-width: 120px; }
-      .search-input { width: 100%; }
-      .search-input:focus { width: 100%; }
-      main.cards-grid { padding: 10px 12px 40px; --card-min-width: 100%; gap: 10px; }
-      .storage-summary { font-size: 10px; }
-      .panic-hint { display: none; }
-    }
   </style>
 </head>
 <body>
+  <div class="top-accent" aria-hidden="true"></div>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Full Metal Daemon Muramasa &mdash; HD Patch</h1>
+        <p class="subtitle">Native 2560&times;1440 lossless WebP assets, upscaled DX cutscenes, crisp DirectX 11 fonts, and 4 GiB LAA stability.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/latest">Download HD Patch</a>
+        <a class="btn" href="https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch">GitHub Repo</a>
+      </div>
+    </header>
 
-  <!-- SVG DEFS FOR GRADIENTS & GLOWS -->
-  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
-    <defs>
-      <linearGradient id="cyan-grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#00d2ff" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-  </svg>
+    <main>
+      <div class="tabs" id="scene-tabs" role="tablist" aria-label="Comparison scenes"></div>
 
-  <!-- 1. COMPACT HERO BAND (HEADER + SYSTEM + HERO PROGRESS) -->
-  <header class="top-command-band" role="banner">
-    <!-- Row 1: Brand, System Chips, Storage, Live Telemetry -->
-    <div class="header-row">
-      <div class="brand-group">
-        <div class="brand-title">
-          <img src="logo.png?v=2" alt="Avatar" class="brand-avatar" style="width: 24px; height: 24px; border-radius: 4px; object-fit: cover;">
-          MURAMASA 2K
+      <div class="scene-nav" aria-label="Scene navigation">
+        <div class="scene-nav-group">
+          <button class="btn" id="btn-prev" type="button" aria-label="Previous scene">&larr; Prev</button>
+          <span class="scene-counter" id="scene-counter" aria-live="polite">1 / 14</span>
+          <button class="btn" id="btn-next" type="button" aria-label="Next scene">Next &rarr;</button>
+          <span class="scene-meta" id="scene-title">01. Tsurugi Armor CG</span>
         </div>
-        <div class="system-chips">
-          <span class="sys-chip">Model: <strong id="sys-model-chip">4x DAT2 + SD V1b34 Strong</strong></span>
-          <span class="sys-chip">Target: <strong>patch005.npk + MP4</strong></span>
-          <span class="sys-chip">GPU: <strong>RTX 4060</strong></span>
+        <div class="scene-nav-group">
+          <button class="btn" id="btn-copy-link" type="button" aria-label="Copy shareable link to this scene">Copy Link</button>
         </div>
       </div>
 
-      <div class="header-right-telemetry">
-        <!-- Storage Summary -->
-        <div class="storage-summary" id="storage-telemetry-row">
-          <span>Out: <strong id="tel-output-size">-</strong></span> &bull; 
-          <span>Final: <strong id="tel-projected-size">-</strong></span> &bull; 
-          <span>Free: <strong id="tel-free-disk">-</strong></span>
+      <div class="compare-stage" id="compare-stage" role="region" aria-label="Before and after comparison viewer">
+        <img class="img-after" id="img-after" src="./showcase_assets/01_armor_after.webp" alt="HD Remaster (2560x1440)" decoding="async">
+        <div class="layer-wrap img-before-wrap" id="img-before-wrap">
+          <img class="img-before" id="img-before" src="./showcase_assets/01_armor_before.webp" alt="Original Stock (1024x576)" decoding="async">
         </div>
-
-        <!-- Live Status -->
-        <div class="live-status-pill" id="live-status-pill" role="status" aria-live="polite">
-          <div class="pulse-dot" id="live-dot"></div>
-          <span id="live-text">Pipeline reported --</span>
+        <video class="vid-after is-hidden" id="vid-after" playsinline loop preload="metadata" poster="./showcase_assets/mvop_poster.webp" aria-label="HD Remaster Opening Movie"></video>
+        <video class="vid-before is-hidden" id="vid-before" playsinline loop muted preload="metadata" poster="./showcase_assets/mvop_poster.webp" aria-hidden="true"></video>
+        <div class="stage-loader is-hidden" id="stage-loader" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading 1440p comparison&hellip;</span>
         </div>
-
-        <!-- Panic Hotkey Hint -->
-        <div class="panic-hint" title="Press P or double-tap Esc to blur all images immediately">
-          Panic: <kbd>P</kbd> or <kbd>Esc</kbd>
-        </div>
-
-        <!-- Telemetry Drawer Toggle -->
-        <button class="drawer-toggle-btn" id="toggle-telemetry-btn" onclick="toggleTelemetryDrawer()" aria-expanded="false" aria-controls="telemetry-drawer">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          Telemetry
-          <svg id="drawer-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Row 2: Hero Percentage + Progress Bar -->
-    <div class="hero-progress-row">
-      <div class="hero-metric-group">
-        <div class="hero-big-percent">
-          <span id="hero-percent-val">0.0</span><span class="unit">%</span>
-        </div>
-        <div class="hero-counts-inline">
-          <strong id="hero-finished-cnt" style="color: #ffffff;">0</strong> / <span id="hero-total-cnt">0</span> Assets Completed
-        </div>
+        <div class="label-pill label-before" aria-hidden="true">Original (1024&times;576)</div>
+        <div class="label-pill label-after" aria-hidden="true">HD Remaster (2560&times;1440)</div>
+        <div class="slider-line" id="slider-line" aria-hidden="true"></div>
+        <div class="slider-handle" id="slider-handle" aria-hidden="true">&harr;</div>
       </div>
 
-      <!-- Single Modern Progress Bar -->
-      <div class="segmented-progress-track fresh-shimmer" id="segmented-track" aria-label="Pipeline progress">
-        <div class="seg-fill pass" id="bar-fill-pass" style="width: 0%; background: linear-gradient(90deg, var(--cyan), #38bdf8);"></div>
+      <div class="video-controls is-hidden" id="video-controls" role="group" aria-label="Video playback controls">
+        <button class="btn btn-primary" id="btn-play" type="button" aria-pressed="false">Play</button>
+        <button class="btn" id="btn-mute" type="button" aria-pressed="false">Sound On</button>
+        <input type="range" id="vid-seek" min="0" max="1000" value="0" aria-label="Video seek position">
+        <span class="timecode" id="vid-time" aria-live="off">0:00 / 1:21</span>
       </div>
-    </div>
-  </header>
 
-  <!-- 2. COLLAPSIBLE TELEMETRY DRAWER (3 PANELS: SPEED · QUALITY · ACTIVITY) -->
-  <section class="telemetry-drawer" id="telemetry-drawer" aria-label="Detailed Telemetry">
-    <div class="telemetry-drawer-inner">
-      
-      <!-- Panel 1: Speed (Throughput + ETA + Time Histo) -->
-      <div class="telem-card">
-        <div class="telem-header">
-          <span class="telem-title">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            Speed &amp; ETA
-          </span>
-          <span class="telem-lead-val" id="sparkline-current-rate">-</span>
+      <div class="controls-bar">
+        <span id="scene-caption">Drag slider to compare. Ctrl+scroll, pinch, or double-click to zoom (drag to pan when zoomed).</span>
+        <div class="zoom-controls" id="zoom-controls" role="group" aria-label="Zoom level">
+          <span>Zoom:</span>
+          <button class="btn zoom-btn active" data-zoom="1" type="button" aria-pressed="true">1x</button>
+          <button class="btn zoom-btn" data-zoom="2" type="button" aria-pressed="false">2x</button>
+          <button class="btn zoom-btn" data-zoom="3" type="button" aria-pressed="false">3x</button>
+          <button class="btn zoom-btn" data-zoom="4" type="button" aria-pressed="false">4x</button>
+          <span class="zoom-readout is-hidden" id="zoom-readout" aria-live="polite">1.5x</span>
+          <button class="btn zoom-btn is-hidden" id="btn-zoom-reset" type="button">Reset</button>
         </div>
-        
-        <svg class="sparkline-svg" id="sparkline-svg" viewBox="0 0 240 55"></svg>
-
-        <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">
-          <span>Rolling Avg: <strong id="tel-throughput-avg" style="color: var(--text);">-</strong></span>
-          <span>ETA: <strong id="tel-eta-val" style="color: var(--cyan);">-</strong></span>
+        <div class="range-wrap">
+          <label for="split-range">Split:</label>
+          <input type="range" id="split-range" min="0" max="100" value="50" aria-label="Comparison split percentage">
+          <span id="split-pct">50%</span>
         </div>
+      </div>
 
-        <div class="time-histo-wrap">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
-            <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Time per asset:</span>
-            <div class="time-filter-pills" id="time-cat-pills">
-              <button class="time-pill-btn active" onclick="setTimeCategory('all', this)">All</button>
-              <button class="time-pill-btn" onclick="setTimeCategory('backgrounds', this)">BG</button>
-              <button class="time-pill-btn" onclick="setTimeCategory('backgrounds_hi', this)">BG Hi</button>
-              <button class="time-pill-btn" onclick="setTimeCategory('event_cg', this)">EV</button>
-            </div>
-          </div>
-          <svg class="histo-svg" id="time-histo-svg" viewBox="0 0 240 55"></svg>
-          <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);">
-            <span id="time-p50-lbl">p50: --</span>
-            <span id="time-p90-lbl">p90: --</span>
-            <span id="time-max-lbl">max: --</span>
+      <div class="sr-only" id="live-status" aria-live="polite"></div>
+
+      <noscript>
+        <div class="noscript-box">
+          <p>JavaScript is disabled. Enable JavaScript for the interactive slider, zoom, and video comparison, or view static comparisons below.</p>
+          <div class="noscript-grid">
+            <img src="./showcase_assets/01_armor_compare.webp" alt="Tsurugi Armor CG: Original vs HD Remaster">
+            <img src="./showcase_assets/02_park_compare.webp" alt="Overcast Park BG: Original vs HD Remaster">
+            <img src="./showcase_assets/03_study_compare.webp" alt="Professor's Study: Original vs HD Remaster">
+            <img src="./showcase_assets/04_evcg_compare.webp" alt="Event CG: Original vs HD Remaster">
+            <img src="./showcase_assets/05_ui_compare.webp" alt="In-Game UI Menu: Original vs HD Remaster">
+            <img src="./showcase_assets/06_text_compare.webp" alt="HD Font and Text: Original vs HD Remaster">
           </div>
         </div>
-      </div>
-
-      <!-- Panel 2: Quality (PSNR Distribution Histogram + 45/47dB Lines) -->
-      <div class="telem-card">
-        <div class="telem-header">
-          <span class="telem-title">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            Quality &bull; PSNR
-          </span>
-          <span class="telem-lead-val" id="quality-med-psnr">Med: -- dB</span>
-        </div>
-
-        <svg class="histo-svg" id="psnr-histo-svg" viewBox="0 0 240 70"></svg>
-
-        <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 2px;">
-          <span>&lt;45 dB: <strong class="stat-review" id="histo-cnt-review">122</strong></span>
-          <span>45-47 dB: <strong class="stat-marginal" id="histo-cnt-marginal">94</strong></span>
-          <span>&ge;47 dB: <strong class="stat-pass" id="histo-cnt-pass">569</strong></span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; font-family: var(--font-mono); font-size: 11px; background: rgba(0,0,0,0.25); padding: 6px; border-radius: 4px;">
-          <div>PSNR: <strong id="audit-psnr-summary">--</strong></div>
-          <div>SSIM: <strong id="audit-ssim-summary">--</strong></div>
-        </div>
-      </div>
-
-      <!-- Panel 3: Activity (Live Pipeline Log) -->
-      <div class="telem-card">
-        <div class="telem-header">
-          <span class="telem-title">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Activity Stream
-          </span>
-          <span style="font-size: 11px; color: var(--status-pass); font-family: var(--font-mono);" id="activity-pulse-tag">&bull; live</span>
-        </div>
-
-        <div class="activity-stream-box" id="activity-log-stream" role="log" aria-live="polite">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 3. STICKY TOOLBAR -->
-  <nav class="sticky-toolbar" role="toolbar" aria-label="Filters and Controls">
-    <div class="toolbar-left">
-      <!-- Category Tabs with finished / total counts -->
-      <div class="category-tabs-group" role="tablist">
-        <button class="cat-tab-btn active" role="tab" aria-selected="true" onclick="setCategoryTab('all', this)">
-          All <span class="tab-count" id="tab-cnt-all">0 / 0</span>
-        </button>
-        <button class="cat-tab-btn" role="tab" aria-selected="false" onclick="setCategoryTab('backgrounds', this)">
-          Backgrounds <span class="tab-count" id="tab-cnt-backgrounds">0 / 0</span>
-        </button>
-        <button class="cat-tab-btn" role="tab" aria-selected="false" onclick="setCategoryTab('event_cg', this)">
-          Event CG <span class="tab-count" id="tab-cnt-event_cg">0 / 0</span>
-        </button>
-        <button class="cat-tab-btn" role="tab" aria-selected="false" onclick="setCategoryTab('sprites', this)">
-          Sprites <span class="tab-count" id="tab-cnt-sprites">0 / 0</span>
-        </button>
-        <button class="cat-tab-btn" role="tab" aria-selected="false" onclick="setCategoryTab('ui', this)">
-          UI <span class="tab-count" id="tab-cnt-ui">0 / 0</span>
-        </button>
-        <button class="cat-tab-btn" role="tab" aria-selected="false" onclick="setCategoryTab('effects', this)">
-          Effects <span class="tab-count" id="tab-cnt-effects">0 / 0</span>
-        </button>
-        <button class="cat-tab-btn" role="tab" aria-selected="false" onclick="setCategoryTab('videos', this)">
-          Videos <span class="tab-count" id="tab-cnt-videos">0 / 78</span>
-        </button>
-      </div>
-
-      <!-- Search Input -->
-      <div class="search-box-wrap">
-        <svg class="search-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="search-input" class="search-input" placeholder="Search filenames..." oninput="onSearchChange(this.value)" aria-label="Search filenames">
-      </div>
-
-      <!-- Sort Filter -->
-      <select class="toolbar-select" id="sort-select" onchange="onSortChange(this.value)" aria-label="Sort order">
-        <option value="newest">Sort: Newest First</option>
-        <option value="oldest">Sort: Oldest First</option>
-        <option value="name">Sort: Name (A-Z)</option>
-      </select>
-    </div>
-
-    <div class="toolbar-right">
-      <!-- Flagged Rerun Actions (shown when items are flagged) -->
-      <button class="btn-action btn-rerun-copy" id="btn-copy-rerun" onclick="copyRerunList()" style="display: none;" title="Copy newline-separated original paths of flagged items">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        Copy Re-run List (<span id="btn-flagged-count">0</span>)
-      </button>
-
-      <button class="btn-action" id="btn-download-rerun" onclick="downloadRerunJson()" style="display: none;" title="Download rerun.json manifest of flagged items">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        rerun.json
-      </button>
-
-      <!-- Grid Snap Slider -->
-      <div class="grid-snap-control">
-        <span><strong id="grid-snap-lbl" style="color: var(--cyan);">Standard</strong></span>
-        <input type="range" class="grid-snap-slider" min="1" max="4" value="2" step="1" id="grid-snap-slider" oninput="onGridSliderChange(this.value)" aria-label="Snap card grid size">
-      </div>
-
-      <!-- Spoilers & Names -->
-      <button class="btn-action btn-magnetic" id="btn-blur-all" onclick="blurAll()" title="Blur all asset thumbnails">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-        Blur All
-      </button>
-      <button class="btn-action btn-magnetic" id="btn-reveal-all" onclick="revealAll()" title="Reveal all asset thumbnails">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        Reveal All
-      </button>
-      <button class="btn-action" id="btn-toggle-names" onclick="toggleHideFilenames()" title="Obscure filenames to avoid text spoilers">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
-        Obscure Names
-      </button>
-    </div>
-  </nav>
-
-  <!-- 4. CARDS GRID (HERO) -->
-  <main class="cards-grid" id="cards-grid" role="region" aria-label="Upscaled Assets Grid">
-    <!-- Cards keyed & rendered by JS -->
-  </main>
-
-  <div id="scroll-sentinel" aria-hidden="true">Loading assets...</div>
-
-  <!-- 5. ADVANCED COMPARISON LIGHTBOX -->
-  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lb-filename" onclick="closeLightboxOnBackdrop(event)">
-    
-    <!-- Top Header -->
-    <div class="lightbox-bar-top" onclick="event.stopPropagation()">
-      <div class="lightbox-title-area">
-        <div class="lightbox-filename" id="lb-filename">
-          <span id="lb-filename-text">filename.png</span>
-          <button class="btn-action btn-rerun-copy" id="lb-flag-toggle" onclick="toggleLightboxFlag()" style="padding: 2px 8px; font-size: 11px;">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-            Flag Rerun
-          </button>
-        </div>
-        <div class="lightbox-meta" id="lb-meta">Category &bull; 1024x576 &rarr; 2560x1440</div>
-      </div>
-
-      <!-- Mode switches -->
-      <div class="lightbox-mode-switches" id="lb-mode-switches">
-        <button class="lb-mode-btn active" id="btn-mode-slider" onclick="setLightboxMode('slider')">Split Slider</button>
-        <button class="lb-mode-btn" id="btn-mode-side" onclick="setLightboxMode('side')">Side-by-Side</button>
-        <button class="lb-mode-btn" id="btn-mode-flicker" onclick="setLightboxMode('flicker')">Flicker Peek</button>
-        <button class="lb-mode-btn" id="btn-toggle-fit" onclick="toggleLightboxFit()" title="Toggle Screen Fill">Fill Screen</button>
-      </div>
-
-      <button class="lightbox-close-btn" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
-    </div>
-
-    <!-- Viewport Stage (Solid Black) -->
-    <div class="lightbox-stage-viewport comp-mode-slider" id="lb-viewport"
-         onmousemove="onLightboxMouseMove(event)"
-         ontouchmove="onLightboxTouchMove(event)"
-         onwheel="onLightboxWheel(event)"
-         onmousedown="startPan(event)">
-      
-      <!-- Nav Arrows -->
-      <button class="lb-nav-btn lb-nav-prev" onclick="prevLightbox(event)" aria-label="Previous asset">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button class="lb-nav-btn lb-nav-next" onclick="nextLightbox(event)" aria-label="Next asset">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-
-      <div class="lightbox-canvas-holder" id="lb-canvas-holder">
-        <!-- AFTER (Upscaled 2K) -->
-        <img class="lb-img-after" id="lb-img-after" src="" alt="Upscaled 2K Asset">
-
-        <!-- BEFORE (Original - Pixelated) -->
-        <img class="lb-img-before" id="lb-img-before" src="" alt="Original Asset">
-
-        <!-- Divider Line & Interactive Handle -->
-        <div class="lb-slider-line" id="lb-slider-line"></div>
-        <div class="lb-slider-handle" id="lb-slider-handle">&harr;</div>
-
-        <!-- Split Tags -->
-        <div class="lb-split-tag lb-split-orig" id="lb-tag-orig">ORIGINAL (PIXELATED)</div>
-        <div class="lb-split-tag lb-split-up" id="lb-tag-up">2K REMASTER</div>
-      </div>
-    </div>
-
-    <!-- Lightbox Footer -->
-    <div class="lightbox-bar-bottom" onclick="event.stopPropagation()">
-      <div>
-        <span>PSNR: <strong id="lb-psnr">--</strong> dB</span> &bull; 
-        <span>SSIM: <strong id="lb-ssim">--</strong></span> &bull; 
-        <span>Time: <strong id="lb-time">--</strong></span>
-      </div>
-      <div>
-        <span>Zoom: <strong id="lb-zoom-val">1.0x</strong> (wheel to zoom, drag to pan)</span>
-      </div>
-    </div>
-
+      </noscript>
+    </main>
   </div>
 
-  <!-- SCRIPT LOGIC -->
   <script>
-    // --- CONSTANTS ---
-    const FRESH_THRESHOLD_MS = 15 * 60 * 1000;  // 15 min -> green
-    const STALE_THRESHOLD_MS = 60 * 60 * 1000;  // 60 min -> amber, >60 min -> red
-    const CHUNK_SIZE = 48;
-    const SNAPSHOTS_KEY = 'muramasa_snapshots';
+    const scenes = [
+      { id: '01_armor',           type: 'image', title: '01. Tsurugi Armor CG' },
+      { id: '02_park',            type: 'image', title: '02. Overcast Park BG' },
+      { id: '03_study',           type: 'image', title: "03. Professor's Study" },
+      { id: '04_evcg',            type: 'image', title: '04. Event CG' },
+      { id: '05_ui',              type: 'image', title: '05. In-Game UI Menu' },
+      { id: '06_text',            type: 'image', title: '06. HD Font & Text' },
+      { id: '07_muramasa_sprite', type: 'image', title: '07. Sansei Muramasa' },
+      { id: '08_ichijo_sprite',   type: 'image', title: '08. Ayane Ichijo' },
+      { id: '09_burning_field',   type: 'image', title: '09. Burning Battlefield' },
+      { id: '10_crimson_visor',   type: 'image', title: '10. Crimson Armor Visor' },
+      { id: '11_tea_party',       type: 'image', title: '11. Circuit Tea Party' },
+      { id: '12_story_text',      type: 'image', title: '12. In-Game Story Text' },
+      { id: '13_green_poem',      type: 'image', title: '13. Prologue Green Poem' },
+      { id: 'mvop',               type: 'video', title: '14. Opening Movie (Video)' },
+    ];
 
-    const CATEGORY_LABELS = {
-      'backgrounds': 'Backgrounds',
-      'backgrounds_hi': 'Backgrounds (Hi-Res)',
-      'event_cg': 'Event CG',
-      'event_cg_hi': 'Event CG (Hi-Res)',
-      'sprites': 'Sprites',
-      'sprites/characters': 'Characters',
-      'sprites/characters_hi': 'Characters (Hi-Res)',
-      'sprites/faces': 'Faces',
-      'sprites/mecha_hud': 'Mecha HUD',
-      'effects': 'Effects',
-      'effects/anime': 'Anime FX',
-      'effects/cg': 'CG FX',
-      'effects/cg_hi': 'CG FX (Hi-Res)',
-      'effects/masks': 'Masks',
-      'effects/transitions': 'Transitions',
-      'ui': 'UI',
-      'ui/records': 'Records UI',
-      'videos': 'Videos',
-      'videos/16x9_anime': 'Anime Video',
-      'videos/16x9_cg': 'CG Video',
-      'videos/1x1_3d': '3D Clip',
-      'videos/split_alpha': 'Split Alpha'
-    };
+    const tabsEl = document.getElementById('scene-tabs');
+    const imgBeforeWrap = document.getElementById('img-before-wrap');
+    const imgBefore = document.getElementById('img-before');
+    const imgAfter = document.getElementById('img-after');
+    const vidBefore = document.getElementById('vid-before');
+    const vidAfter = document.getElementById('vid-after');
+    const stageLoader = document.getElementById('stage-loader');
+    const videoControls = document.getElementById('video-controls');
+    const zoomControls = document.getElementById('zoom-controls');
+    const zoomBtns = Array.from(document.querySelectorAll('.zoom-btn[data-zoom]'));
+    const zoomReadout = document.getElementById('zoom-readout');
+    const btnZoomReset = document.getElementById('btn-zoom-reset');
+    const btnPlay = document.getElementById('btn-play');
+    const btnMute = document.getElementById('btn-mute');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnCopyLink = document.getElementById('btn-copy-link');
+    const sceneCounter = document.getElementById('scene-counter');
+    const sceneTitleEl = document.getElementById('scene-title');
+    const liveStatus = document.getElementById('live-status');
+    const vidSeek = document.getElementById('vid-seek');
+    const vidTime = document.getElementById('vid-time');
+    const stage = document.getElementById('compare-stage');
+    const line = document.getElementById('slider-line');
+    const handle = document.getElementById('slider-handle');
+    const range = document.getElementById('split-range');
+    const pctLbl = document.getElementById('split-pct');
+    const caption = document.getElementById('scene-caption');
 
-    const CATEGORY_COLORS = {
-      'backgrounds': '#38bdf8',
-      'event_cg': '#f472b6',
-      'sprites': '#a78bfa',
-      'ui': '#fbbf24',
-      'effects': '#34d399',
-      'videos': '#5ec8ff'
-    };
+    let pct = 50;
+    let dragMode = null; // 'split' | 'pan' | null
+    let panStart = { x: 0, y: 0, px: 0, py: 0 };
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let activeIdx = 0;
+    let activeType = 'image';
+    let seekingVideo = false;
+    let rafId = null;
+    let loadToken = 0;
+    const prefetched = new Set();
+    const activePointers = new Map();
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
 
-    const GRID_LEVELS = {
-      1: { width: '220px', name: 'Compact' },
-      2: { width: '300px', name: 'Standard' },
-      3: { width: '380px', name: 'Large' },
-      4: { width: '480px', name: 'Max' }
-    };
-
-    // --- APPLICATION STATE ---
-    let currentCategory = 'all';
-    let currentStatus = 'all';
-    let currentSort = 'newest';
-    let searchQuery = '';
-    let visibleCount = CHUNK_SIZE;
-
-    let dataCache = null;
-    let currentPhase = 'upscale';
-    let pollInterval = null;
-    let isDrawerOpen = false;
-    let hideFilenames = false;
-    let activeTimeCat = 'all';
-
-    function getPhaseData(src = dataCache) {
-      if (!src) return { summary: {}, items: {} };
-      if (currentCategory === 'videos' && src.videos) {
-        return { summary: src.videos.summary || {}, items: src.videos.items || {} };
-      }
-      const imgSummary = src.summary || {};
-      const imgItems = src.items || {};
-      if (currentCategory === 'all' && src.videos && src.videos.items) {
-        return { summary: imgSummary, items: { ...imgItems, ...src.videos.items } };
-      }
-      return { summary: imgSummary, items: imgItems };
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const s = Math.floor(sec);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     }
 
-    function getImageData(src = dataCache) {
-      if (!src) return { summary: {}, items: {} };
-      return { summary: src.summary || {}, items: src.items || {} };
+    function setLoading(isLoading) {
+      stage.classList.toggle('is-loading', isLoading);
+      stageLoader.classList.toggle('is-hidden', !isLoading);
     }
 
-    // LocalStorage persistence
-    const KEY_SPOILERS = 'muramasa_revealed_keys';
-    const KEY_FLAGGED = 'muramasa_flagged_keys';
-    const KEY_HIDE_NAMES = 'muramasa_hide_filenames';
-
-    let revealedSet = new Set();
-    let flaggedSet = new Set();
-
-    try {
-      const sRev = localStorage.getItem(KEY_SPOILERS);
-      if (sRev) revealedSet = new Set(JSON.parse(sRev));
-      const sFlag = localStorage.getItem(KEY_FLAGGED);
-      if (sFlag) flaggedSet = new Set(JSON.parse(sFlag));
-      hideFilenames = localStorage.getItem(KEY_HIDE_NAMES) === 'true';
-    } catch (e) {}
-
-    function persistState() {
-      try {
-        localStorage.setItem(KEY_SPOILERS, JSON.stringify([...revealedSet]));
-        localStorage.setItem(KEY_FLAGGED, JSON.stringify([...flaggedSet]));
-        localStorage.setItem(KEY_HIDE_NAMES, hideFilenames ? 'true' : 'false');
-      } catch (e) {}
+    function prefetchScene(idx) {
+      if (idx < 0 || idx >= scenes.length) return;
+      const sc = scenes[idx];
+      if (!sc || sc.type !== 'image' || prefetched.has(sc.id)) return;
+      prefetched.add(sc.id);
+      const a = new Image();
+      const b = new Image();
+      a.decoding = 'async';
+      b.decoding = 'async';
+      a.src = `./showcase_assets/${sc.id}_after.webp`;
+      b.src = `./showcase_assets/${sc.id}_before.webp`;
     }
 
-    // --- TIER FUNCTION (SINGLE SOURCE OF TRUTH) ---
-    function tier(item) {
-      if (!item) return 'PASS';
-      const st = (item.status || '').toUpperCase();
-      if (item.type === 'video') return st || 'PASS';
-      if (st === 'FAIL') return 'FAIL';
-      if (st === 'WARN' || (item.metrics && (item.metrics.psnr < 24.0 || item.metrics.ssim < 0.80))) return 'WARN';
-      const psnr = item.metrics?.psnr;
-      if (psnr !== undefined && psnr !== null) {
-        if (psnr < 45.0) return 'REVIEW';
-        if (psnr < 47.0) return 'MARGINAL';
-        return 'PASS';
-      }
-      return st || 'PASS';
-    }
+    function applyZoomTransform() {
+      const rect = stage.getBoundingClientRect();
+      const maxX = Math.max(0, (rect.width * (zoom - 1)) / 2);
+      const maxY = Math.max(0, (rect.height * (zoom - 1)) / 2);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+      const zoomed = zoom > 1.001 && activeType === 'image';
+      const tr = zoomed ? `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${zoom})` : 'none';
+      imgBefore.style.transform = tr;
+      imgAfter.style.transform = tr;
+      stage.classList.toggle('is-zoomed', zoomed);
 
-    // --- TIMESTAMP PARSER (ISO-8601 & LEGACY) ---
-    function parseTimestamp(ts) {
-      if (!ts) return null;
-      const d = new Date(ts);
-      if (!isNaN(d.getTime())) return d.getTime();
-      const match = ts.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/);
-      if (match) {
-        const [, yr, mo, dy, hr, min, sec] = match;
-        return new Date(yr, mo - 1, dy, hr, min, sec).getTime();
-      }
-      return null;
-    }
-
-    // --- DATA FETCHING & TELEMETRY ---
-    async function fetchProgress() {
-      try {
-        const res = await fetch('progress.json?t=' + Date.now());
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-
-        const prevPhase = getPhaseData(dataCache);
-        const nextPhase = getPhaseData(data);
-        const prevFinished = prevPhase?.summary?.finished || 0;
-        const newFinished = nextPhase?.summary?.finished || 0;
-        const arrivals = (prevFinished > 0 && newFinished > prevFinished) ? (newFinished - prevFinished) : 0;
-        dataCache = data;
-
-        const mChip = document.getElementById('sys-model-chip');
-        if (mChip) {
-          mChip.textContent = currentCategory === 'videos'
-            ? (data.videos?.summary?.model || '2x AnimeJaNai SD V1b34 Strong (FP16)')
-            : '4x DAT2 + SD V1b34 Strong';
-        }
-
-        updateDashboard(data, arrivals);
-      } catch (err) {
-        const dot = document.getElementById('live-dot');
-        const text = document.getElementById('live-text');
-        if (dot) dot.className = 'pulse-dot offline';
-        if (text) text.textContent = 'Feed offline';
-      }
-    }
-
-    function updateDashboard(data, arrivalsCount = 0) {
-      const phaseData = getPhaseData(data);
-      const s = phaseData.summary || {};
-      const imgSummary = data?.summary || {};
-      const vidSummary = data?.videos?.summary || {};
-      const total = currentCategory === 'videos' ? (vidSummary.total || 78) : (s.total || 0);
-      const finished = currentCategory === 'videos' ? (vidSummary.finished || 0) : (s.finished || 0);
-      const percent = total > 0 ? (finished / total * 100).toFixed(1) : '0.0';
-      const phaseLabel = currentCategory === 'videos' ? 'Videos' : 'Upscale';
-
-      // 1. Overall progress in Page Title
-      document.title = `(${percent}% ${phaseLabel}) Full Metal Daemon Muramasa HD Patch`;
-
-      // 2. Hero progress count up
-      document.getElementById('hero-percent-val').textContent = percent;
-      document.getElementById('hero-finished-cnt').textContent = finished.toLocaleString();
-      document.getElementById('hero-total-cnt').textContent = total.toLocaleString();
-
-      // 3. Tiers & Metrics
-      const itemsList = phaseData.items ? Object.values(phaseData.items) : [];
-      let passCount = 0, marginalCount = 0, reviewCount = 0, failCount = 0;
-      let psnrList = [], ssimList = [];
-
-      itemsList.forEach(it => {
-        const t = tier(it);
-        if (t === 'PASS') passCount++;
-        else if (t === 'MARGINAL') marginalCount++;
-        else if (t === 'REVIEW') reviewCount++;
-        else failCount++;
-
-        if (it.metrics?.psnr !== undefined) psnrList.push(it.metrics.psnr);
-        if (it.metrics?.ssim !== undefined) ssimList.push(it.metrics.ssim);
+      let matchedBtn = false;
+      zoomBtns.forEach(b => {
+        const isMatch = Math.abs(parseFloat(b.dataset.zoom) - zoom) < 0.05;
+        if (isMatch) matchedBtn = true;
+        b.classList.toggle('active', isMatch);
+        b.setAttribute('aria-pressed', String(isMatch));
       });
-
-      // Unified Progress Bar
-      const barPass = document.getElementById('bar-fill-pass');
-      if (barPass) barPass.style.width = percent + '%';
-
-      // 4. Live indicator from summary.updated_at
-      updateLiveIndicator(s.updated_at);
-
-      // 5. Storage telemetry
-      updateStorageTelemetry(s);
-
-      // 6. Throughput & ETA (rolling window in sessionStorage)
-      updateThroughputAndEta(s);
-
-      // 7. Inline Category mini pills
-      renderCategoryMiniPills(s);
-
-      // 8. Quality histograms & percentiles
-      renderQualityMetrics(psnrList, ssimList, passCount, marginalCount, reviewCount);
-      renderTimeHistogramData(itemsList);
-
-      // 9. Tab Counts (always derived from image summary + video summary)
-      updateTabCounts(imgSummary, vidSummary);
-      updateFlagCount();
-
-      // 10. Keyed Grid Render
-      renderItemsKeyed(arrivalsCount);
-
-      // Initial activity log seed
-      if (document.getElementById('activity-log-stream').children.length === 0 && itemsList.length) {
-        itemsList.slice(-6).reverse().forEach(it => {
-          const fn = (it.new_path || '').split('/').pop();
-          logActivity(`Completed ${fn} (${(it.elapsed_s || 0).toFixed(1)}s, PSNR ${(it.metrics?.psnr || 0).toFixed(1)} dB)`, tier(it).toLowerCase());
-        });
+      zoomReadout.classList.toggle('is-hidden', matchedBtn);
+      if (!matchedBtn) zoomReadout.textContent = `${zoom.toFixed(1)}x`;
+      btnZoomReset.classList.toggle('is-hidden', !zoomed);
+      if (!dragMode) {
+        stage.style.cursor = zoomed ? 'grab' : 'ew-resize';
       }
     }
 
-    // --- LIVE INDICATOR ---
-    function updateLiveIndicator(updatedAtStr) {
-      const dot = document.getElementById('live-dot');
-      const text = document.getElementById('live-text');
-      const track = document.getElementById('segmented-track');
-      const ts = parseTimestamp(updatedAtStr);
+    function setZoom(newZ, clientX, clientY) {
+      const nextZ = Math.max(1, Math.min(4, Math.round(newZ * 2) / 2));
+      if (nextZ <= 1.001) {
+        zoom = 1;
+        panX = 0;
+        panY = 0;
+      } else if (nextZ !== zoom) {
+        if (clientX !== undefined && clientY !== undefined) {
+          const rect = stage.getBoundingClientRect();
+          const cx = clientX - (rect.left + rect.width / 2);
+          const cy = clientY - (rect.top + rect.height / 2);
+          const ratio = nextZ / zoom;
+          panX = cx - (cx - panX) * ratio;
+          panY = cy - (cy - panY) * ratio;
+        }
+        zoom = nextZ;
+      }
+      applyZoomTransform();
+    }
 
-      if (!ts) {
-        dot.className = 'pulse-dot offline';
-        text.textContent = 'Pipeline reported --';
-        if (track) track.classList.remove('fresh-shimmer');
+    function setSplit(val) {
+      pct = Math.max(0, Math.min(100, val));
+      const clip = `inset(0 ${100 - pct}% 0 0)`;
+      imgBeforeWrap.style.clipPath = clip;
+      vidBefore.style.clipPath = clip;
+      line.style.left = `${pct}%`;
+      handle.style.left = `${pct}%`;
+      range.value = Math.round(pct);
+      pctLbl.textContent = `${Math.round(pct)}%`;
+    }
+
+    function syncTick() {
+      if (activeType !== 'video') {
+        rafId = null;
         return;
       }
+      if (vidAfter.readyState >= 2 && vidBefore.readyState >= 2) {
+        if (Math.abs(vidBefore.currentTime - vidAfter.currentTime) > 0.04) {
+          vidBefore.currentTime = vidAfter.currentTime;
+        }
+        if (!vidAfter.paused && vidBefore.paused) {
+          vidBefore.play().catch(() => {});
+        } else if (vidAfter.paused && !vidBefore.paused) {
+          vidBefore.pause();
+        }
+      }
+      if (!seekingVideo && isFinite(vidAfter.duration) && vidAfter.duration > 0) {
+        vidSeek.value = Math.round((vidAfter.currentTime / vidAfter.duration) * 1000);
+        vidTime.textContent = `${fmtTime(vidAfter.currentTime)} / ${fmtTime(vidAfter.duration)}`;
+      }
+      rafId = requestAnimationFrame(syncTick);
+    }
 
-      const ageMs = Math.max(0, Date.now() - ts);
-      let ageStr = '';
-      if (ageMs < 60000) ageStr = 'just now';
-      else if (ageMs < 3600000) ageStr = `${Math.floor(ageMs / 60000)}m ago`;
-      else if (ageMs < 86400000) ageStr = `${Math.floor(ageMs / 3600000)}h ago`;
-      else ageStr = `${Math.floor(ageMs / 86400000)}d ago`;
+    function updatePlayState() {
+      const playing = !vidAfter.paused;
+      btnPlay.textContent = playing ? 'Pause' : 'Play';
+      btnPlay.setAttribute('aria-pressed', String(playing));
+    }
 
-      text.textContent = `Pipeline reported ${ageStr}`;
+    function playBoth() {
+      if (vidAfter.readyState >= 1 && vidBefore.readyState >= 1) {
+        vidBefore.currentTime = vidAfter.currentTime;
+      }
+      const p1 = vidAfter.play();
+      const p2 = vidBefore.play();
+      Promise.allSettled([p1, p2]).then(updatePlayState);
+    }
 
-      if (ageMs < FRESH_THRESHOLD_MS) {
-        dot.className = 'pulse-dot fresh';
-        if (track) track.classList.add('fresh-shimmer');
-      } else if (ageMs < STALE_THRESHOLD_MS) {
-        dot.className = 'pulse-dot stale';
-        if (track) track.classList.remove('fresh-shimmer');
+    function pauseBoth() {
+      vidAfter.pause();
+      vidBefore.pause();
+      updatePlayState();
+    }
+
+    function selectSceneByIndex(idx, updateHash = true) {
+      const safeIdx = ((idx % scenes.length) + scenes.length) % scenes.length;
+      activeIdx = safeIdx;
+      const scene = scenes[safeIdx];
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isActive = b.dataset.id === scene.id;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+      });
+
+      sceneCounter.textContent = `${safeIdx + 1} / ${scenes.length}`;
+      sceneTitleEl.textContent = scene.title;
+      activeType = scene.type || 'image';
+      caption.textContent = activeType === 'video'
+        ? 'Drag the slider left/right while playing to compare Original vs HD.'
+        : 'Drag slider to compare. Ctrl+scroll, pinch, or double-click to zoom (drag to pan when zoomed).';
+
+      if (updateHash) {
+        const targetHash = `#${scene.id}`;
+        if (location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash);
+        }
+      }
+
+      setZoom(1);
+      zoomControls.classList.toggle('is-hidden', activeType === 'video');
+
+      if (activeType === 'video') {
+        setLoading(false);
+        imgBeforeWrap.classList.add('is-hidden');
+        imgAfter.classList.add('is-hidden');
+        vidBefore.classList.remove('is-hidden');
+        vidAfter.classList.remove('is-hidden');
+        videoControls.classList.remove('is-hidden');
+
+        if (!vidAfter.dataset.loaded) {
+          vidBefore.src = `./showcase_assets/${scene.id}_before.mp4`;
+          vidAfter.src = `./showcase_assets/${scene.id}_after.mp4`;
+          vidAfter.dataset.loaded = '1';
+        }
+        playBoth();
+        if (!rafId) rafId = requestAnimationFrame(syncTick);
       } else {
-        dot.className = 'pulse-dot offline';
-        if (track) track.classList.remove('fresh-shimmer');
-      }
-    }
+        pauseBoth();
+        vidBefore.classList.add('is-hidden');
+        vidAfter.classList.add('is-hidden');
+        videoControls.classList.add('is-hidden');
+        imgBeforeWrap.classList.remove('is-hidden');
+        imgAfter.classList.remove('is-hidden');
 
-    // --- STORAGE TELEMETRY ---
-    function updateStorageTelemetry(s) {
-      const outEl = document.getElementById('tel-output-size');
-      const projEl = document.getElementById('tel-projected-size');
-      const freeEl = document.getElementById('tel-free-disk');
+        const token = ++loadToken;
+        const srcBefore = `./showcase_assets/${scene.id}_before.webp`;
+        const srcAfter = `./showcase_assets/${scene.id}_after.webp`;
+        imgBefore.alt = `${scene.title} — Original Stock (1024x576)`;
+        imgAfter.alt = `${scene.title} — HD Remaster (2560x1440)`;
 
-      if (s.output_bytes && s.free_bytes) {
-        const outGB = (s.output_bytes / (1024 ** 3)).toFixed(1);
-        const freeGB = (s.free_bytes / (1024 ** 3)).toFixed(1);
-        outEl.textContent = `${outGB} GB`;
-        freeEl.textContent = `${freeGB} GB free`;
-        if (s.finished > 0 && s.total > 0) {
-          const projGB = ((s.output_bytes / s.finished) * s.total / (1024 ** 3)).toFixed(1);
-          projEl.textContent = `~${projGB} GB (estimate)`;
-        } else {
-          projEl.textContent = '-';
-        }
-      } else {
-        outEl.textContent = '-';
-        projEl.textContent = '-';
-        freeEl.textContent = '-';
-      }
-    }
-
-    // --- ROLLING WINDOW THROUGHPUT & ETA ---
-    function updateThroughputAndEta(s) {
-      const rateEl = document.getElementById('sparkline-current-rate');
-      const avgRateEl = document.getElementById('tel-throughput-avg');
-      const etaEl = document.getElementById('tel-eta-val');
-
-      const currentTs = parseTimestamp(s.updated_at) || Date.now();
-      const currentFinished = s.finished || 0;
-
-      const snapKey = SNAPSHOTS_KEY + '_' + currentPhase;
-      let snapshots = [];
-      try {
-        const raw = sessionStorage.getItem(snapKey);
-        if (raw) snapshots = JSON.parse(raw);
-      } catch (e) {}
-
-      // Push distinct snapshot
-      const lastSnap = snapshots.length ? snapshots[snapshots.length - 1] : null;
-      if (!lastSnap || lastSnap.finished !== currentFinished) {
-        snapshots.push({ finished: currentFinished, timeMs: currentTs });
-        if (snapshots.length > 24) snapshots.shift();
-        try { sessionStorage.setItem(snapKey, JSON.stringify(snapshots)); } catch (e) {}
-      }
-
-      if (snapshots.length < 2) {
-        rateEl.textContent = '-';
-        avgRateEl.textContent = '-';
-        etaEl.textContent = '-';
-        renderSparkline([]);
-        return;
-      }
-
-      const s0 = snapshots[0];
-      const sN = snapshots[snapshots.length - 1];
-      const dFinished = sN.finished - s0.finished;
-      const dSec = (sN.timeMs - s0.timeMs) / 1000;
-
-      if (dSec > 0 && dFinished > 0) {
-        const ratePerSec = dFinished / dSec;
-        const ratePerHour = Math.round(ratePerSec * 3600);
-        rateEl.textContent = `${ratePerHour} /hr`;
-        avgRateEl.textContent = `${ratePerHour} /hr`;
-
-        const remaining = Math.max(0, (s.total || 0) - currentFinished);
-        const etaSec = remaining / ratePerSec;
-        const hrs = Math.floor(etaSec / 3600);
-        const mins = Math.floor((etaSec % 3600) / 60);
-        if (hrs > 24) {
-          const days = Math.floor(hrs / 24);
-          etaEl.textContent = `~${days}d ${hrs % 24}h`;
-        } else {
-          etaEl.textContent = `~${hrs}h ${mins}m`;
-        }
-
-        const rates = [];
-        for (let i = 1; i < snapshots.length; i++) {
-          const df = snapshots[i].finished - snapshots[i - 1].finished;
-          const dt = (snapshots[i].timeMs - snapshots[i - 1].timeMs) / 1000;
-          if (dt > 0) rates.push(Math.round((df / dt) * 3600));
-        }
-        renderSparkline(rates);
-      } else {
-        rateEl.textContent = '-';
-        avgRateEl.textContent = '-';
-        etaEl.textContent = '-';
-        renderSparkline([]);
-      }
-    }
-
-    function renderSparkline(rates) {
-      const svg = document.getElementById('sparkline-svg');
-      if (!rates.length) {
-        svg.innerHTML = '<text x="120" y="30" fill="#64748b" font-size="11" text-anchor="middle" font-family="monospace">Awaiting 2+ snapshots...</text>';
-        return;
-      }
-      const min = Math.min(...rates) * 0.9;
-      const max = Math.max(...rates) * 1.1;
-      const range = (max - min) || 1;
-
-      const pts = rates.map((v, i) => {
-        const x = (i / (rates.length - 1 || 1)) * 230 + 5;
-        const y = 50 - ((v - min) / range) * 42;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      });
-
-      const pathData = 'M ' + pts.join(' L ');
-      const areaData = `${pathData} L 235,55 L 5,55 Z`;
-
-      svg.innerHTML = `
-        <path class="sparkline-area" d="${areaData}"></path>
-        <path class="sparkline-path" d="${pathData}"></path>
-      `;
-    }
-
-    // --- INLINE CATEGORY MINI PILLS (REMOVED) ---
-    function renderCategoryMiniPills(s) {
-      // Intentionally removed per request
-    }
-
-    // --- QUALITY HISTOGRAM & AUDIT METRICS ---
-    function renderQualityMetrics(psnrList, ssimList, passCnt, marginalCnt, reviewCnt) {
-      document.getElementById('histo-cnt-review').textContent = reviewCnt;
-      document.getElementById('histo-cnt-marginal').textContent = marginalCnt;
-      document.getElementById('histo-cnt-pass').textContent = passCnt;
-
-      if (!psnrList.length) return;
-
-      const sortedPsnr = [...psnrList].sort((a, b) => a - b);
-      const minP = sortedPsnr[0];
-      const maxP = sortedPsnr[sortedPsnr.length - 1];
-      const medP = sortedPsnr[Math.floor(sortedPsnr.length / 2)];
-      const avgP = sortedPsnr.reduce((a, b) => a + b, 0) / sortedPsnr.length;
-
-      document.getElementById('quality-med-psnr').textContent = `Med: ${medP.toFixed(1)} dB`;
-      document.getElementById('audit-psnr-summary').textContent = `${minP.toFixed(1)} / ${avgP.toFixed(1)} / ${medP.toFixed(1)} dB`;
-
-      if (ssimList.length) {
-        const sortedSsim = [...ssimList].sort((a, b) => a - b);
-        const minS = sortedSsim[0];
-        const medS = sortedSsim[Math.floor(sortedSsim.length / 2)];
-        document.getElementById('audit-ssim-summary').textContent = `${minS.toFixed(4)} / ${medS.toFixed(4)}`;
-      }
-
-      // Draw PSNR Histogram
-      const svg = document.getElementById('psnr-histo-svg');
-      const buckets = [0, 0, 0, 0, 0, 0, 0, 0]; // 35-40, 40-43, 43-45, 45-47, 47-49, 49-51, 51-53, 53+
-      psnrList.forEach(p => {
-        if (p < 40) buckets[0]++;
-        else if (p < 43) buckets[1]++;
-        else if (p < 45) buckets[2]++;
-        else if (p < 47) buckets[3]++;
-        else if (p < 49) buckets[4]++;
-        else if (p < 51) buckets[5]++;
-        else if (p < 53) buckets[6]++;
-        else buckets[7]++;
-      });
-
-      const maxB = Math.max(...buckets, 1);
-      const barW = 24;
-      const gap = 5;
-
-      svg.innerHTML = `
-        <line x1="88" y1="5" x2="88" y2="60" class="histo-ref-line" />
-        <text x="88" y="68" class="histo-text" fill="var(--status-marginal)">45dB</text>
-        <line x1="117" y1="5" x2="117" y2="60" class="histo-ref-line pass" />
-        <text x="117" y="68" class="histo-text" fill="var(--status-pass)">47dB</text>
-        ${buckets.map((count, i) => {
-          const h = Math.round((count / maxB) * 48);
-          const y = 56 - h;
-          const x = 5 + i * (barW + gap);
-          const fillClass = i < 3 ? 'style="fill: var(--status-review);"' : (i === 3 ? 'style="fill: var(--status-marginal);"' : 'style="fill: var(--status-pass);"');
-          return `
-            <rect class="histo-bar" x="${x}" y="${y}" width="${barW}" height="${h}" ${fillClass} rx="2">
-              <title>Bucket ${i + 1}: ${count} assets</title>
-            </rect>
-          `;
-        }).join('')}
-      `;
-    }
-
-    // --- TIME PER ASSET HISTOGRAM & PERCENTILES ---
-    function setTimeCategory(cat, btn) {
-      activeTimeCat = cat;
-      document.querySelectorAll('.time-pill-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const pItems = getPhaseData()?.items;
-      if (pItems) renderTimeHistogramData(Object.values(pItems));
-    }
-
-    function renderTimeHistogramData(itemsList) {
-      let filtered = itemsList;
-      if (activeTimeCat !== 'all') {
-        filtered = filtered.filter(it => (it.category || '').startsWith(activeTimeCat));
-      }
-      const times = filtered.map(it => it.elapsed_s).filter(t => t && t > 0);
-      if (!times.length) {
-        document.getElementById('time-p50-lbl').textContent = 'p50: --';
-        document.getElementById('time-p90-lbl').textContent = 'p90: --';
-        document.getElementById('time-max-lbl').textContent = 'max: --';
-        return;
-      }
-
-      const sorted = [...times].sort((a, b) => a - b);
-      const p50 = sorted[Math.floor(sorted.length * 0.5)];
-      const p90 = sorted[Math.floor(sorted.length * 0.9)];
-      const maxVal = sorted[sorted.length - 1];
-
-      document.getElementById('time-p50-lbl').textContent = `p50: ${p50.toFixed(1)}s`;
-      document.getElementById('time-p90-lbl').textContent = `p90: ${p90.toFixed(1)}s`;
-      document.getElementById('time-max-lbl').textContent = `max: ${maxVal.toFixed(1)}s`;
-
-      const minVal = sorted[0];
-      const bucketCount = 6;
-      const step = (maxVal - minVal) / bucketCount || 1;
-      const buckets = new Array(bucketCount).fill(0);
-
-      times.forEach(t => {
-        let idx = Math.floor((t - minVal) / step);
-        if (idx >= bucketCount) idx = bucketCount - 1;
-        buckets[idx]++;
-      });
-
-      const maxB = Math.max(...buckets, 1);
-      const svg = document.getElementById('time-histo-svg');
-      const barW = 32;
-      const gap = 6;
-
-      svg.innerHTML = buckets.map((count, i) => {
-        const h = Math.round((count / maxB) * 44);
-        const y = 48 - h;
-        const x = 5 + i * (barW + gap);
-        const startSec = (minVal + i * step).toFixed(0);
-        return `
-          <g>
-            <rect class="histo-bar" x="${x}" y="${y}" width="${barW}" height="${h}" rx="2">
-              <title>${startSec}s: ${count} assets</title>
-            </rect>
-            <text class="histo-text" x="${x + barW/2}" y="54">${startSec}s</text>
-          </g>
-        `;
-      }).join('');
-    }
-
-    // --- ACTIVITY LOG ---
-    function logActivity(msg, type = 'pass') {
-      const box = document.getElementById('activity-log-stream');
-      const now = new Date();
-      const timeStr = now.toTimeString().split(' ')[0];
-
-      const line = document.createElement('div');
-      line.className = 'act-line';
-      line.innerHTML = `
-        <span class="act-time">[${timeStr}]</span>
-        <span class="act-tag ${type}"></span>
-        <span>${msg}</span>
-      `;
-      box.insertBefore(line, box.firstChild);
-      if (box.children.length > 25) box.removeChild(box.lastChild);
-    }
-
-    // --- TAB COUNTS ---
-    function updateTabCounts(s, vidSummary = {}) {
-      if (!s || !s.categories) return;
-      const vidFin = vidSummary.finished || 0;
-      const vidTot = vidSummary.total || 78;
-      const counts = {
-        all: { fin: (s.finished || 0) + vidFin, tot: (s.total || 0) + vidTot },
-        backgrounds: { fin: 0, tot: 0 },
-        event_cg: { fin: 0, tot: 0 },
-        sprites: { fin: 0, tot: 0 },
-        ui: { fin: 0, tot: 0 },
-        effects: { fin: 0, tot: 0 },
-        videos: { fin: vidFin, tot: vidTot }
-      };
-
-      for (const k in s.categories) {
-        const c = s.categories[k];
-        if (k.startsWith('backgrounds')) {
-          counts.backgrounds.fin += c.finished || 0;
-          counts.backgrounds.tot += c.total || 0;
-        } else if (k.startsWith('event_cg')) {
-          counts.event_cg.fin += c.finished || 0;
-          counts.event_cg.tot += c.total || 0;
-        } else if (k.startsWith('sprites')) {
-          counts.sprites.fin += c.finished || 0;
-          counts.sprites.tot += c.total || 0;
-        } else if (k.startsWith('ui')) {
-          counts.ui.fin += c.finished || 0;
-          counts.ui.tot += c.total || 0;
-        } else {
-          counts.effects.fin += c.finished || 0;
-          counts.effects.tot += c.total || 0;
-        }
-      }
-
-      for (const key in counts) {
-        const el = document.getElementById('tab-cnt-' + key);
-        if (el) {
-          el.textContent = `${counts[key].fin} / ${counts[key].tot}`;
-          const btn = el.closest('.cat-tab-btn');
-          if (btn && key !== 'all') {
-            if (counts[key].fin === 0) btn.classList.add('dimmed');
-            else btn.classList.remove('dimmed');
+        let pending = 2;
+        const onSettled = () => {
+          if (token !== loadToken) return;
+          pending--;
+          if (pending <= 0) {
+            setLoading(false);
+            prefetchScene(safeIdx + 1);
+            prefetchScene(safeIdx - 1);
           }
-        }
-      }
-    }
+        };
 
-    function updateFlagCount() {
-      const cnt = flaggedSet.size;
-      const btnCopy = document.getElementById('btn-copy-rerun');
-      const btnDownload = document.getElementById('btn-download-rerun');
-      const lbl = document.getElementById('btn-flagged-count');
-      if (lbl) lbl.textContent = cnt;
+        imgBefore.onload = imgBefore.onerror = onSettled;
+        imgAfter.onload = imgAfter.onerror = onSettled;
+        imgBefore.src = srcBefore;
+        imgAfter.src = srcAfter;
 
-      if (cnt > 0) {
-        if (btnCopy) btnCopy.style.display = 'inline-flex';
-        if (btnDownload) btnDownload.style.display = 'inline-flex';
-      } else {
-        if (btnCopy) btnCopy.style.display = 'none';
-        if (btnDownload) btnDownload.style.display = 'none';
-      }
-    }
-
-    // --- KEYED CARDS GRID RENDERING ---
-    let currentRenderList = [];
-    const renderedCardNodes = new Map(); // path -> DOM Node
-
-    function renderItemsKeyed(arrivalsCount = 0) {
-      const phaseItems = getPhaseData()?.items;
-      if (!phaseItems) return;
-      const container = document.getElementById('cards-grid');
-      const sentinel = document.getElementById('scroll-sentinel');
-
-      let items = Object.values(phaseItems);
-
-      // 1. Category Filter
-      if (currentCategory !== 'all') {
-        items = items.filter(it => (it.category || '').startsWith(currentCategory));
-      }
-
-      // 2. Search Filter
-      if (searchQuery) {
-        items = items.filter(it => (it.new_path || '').toLowerCase().includes(searchQuery));
-      }
-
-      // 3. Sort
-      if (currentSort === 'newest') items.reverse();
-      else if (currentSort === 'oldest') { /* default order in JSON */ }
-      else if (currentSort === 'name') items.sort((a, b) => (a.new_path || '').localeCompare(b.new_path || ''));
-
-      currentRenderList = items;
-      const totalMatching = items.length;
-      const visibleItems = items.slice(0, visibleCount);
-
-      if (totalMatching === 0) {
-        container.innerHTML = `
-          <div class="empty-state-notice">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <div style="font-weight: 600; font-size: 14px; color: var(--text);">No assets match active filters</div>
-            <div style="font-size: 12px; margin-top: 4px;">Adjust category, status tier, or search query.</div>
-          </div>
-        `;
-        sentinel.style.display = 'none';
-        renderedCardNodes.clear();
-        return;
-      }
-
-      sentinel.style.display = visibleCount < totalMatching ? 'block' : 'none';
-      sentinel.textContent = `Showing ${visibleItems.length} of ${totalMatching} assets`;
-
-      const visibleKeys = new Set(visibleItems.map(it => it.new_path));
-
-      // Remove untracked card nodes
-      for (const [key, node] of renderedCardNodes.entries()) {
-        if (!visibleKeys.has(key)) {
-          if (node.parentNode === container) container.removeChild(node);
-          renderedCardNodes.delete(key);
-        }
-      }
-
-      // Maintain order & insert nodes
-      visibleItems.forEach((item, index) => {
-        let card = renderedCardNodes.get(item.new_path);
-        if (!card) {
-          card = createCardNode(item, index, index < arrivalsCount);
-          renderedCardNodes.set(item.new_path, card);
-          container.appendChild(card);
+        if (imgBefore.complete && imgAfter.complete && imgBefore.naturalWidth > 0 && imgAfter.naturalWidth > 0) {
+          setLoading(false);
+          prefetchScene(safeIdx + 1);
+          prefetchScene(safeIdx - 1);
         } else {
-          updateCardNode(card, item);
-          if (container.children[index] !== card) {
-            container.insertBefore(card, container.children[index] || null);
-          }
-        }
-      });
-    }
-
-    function createCardNode(item, index, isNewArrival = false) {
-      const card = document.createElement('div');
-      card.className = `asset-card ${isNewArrival ? 'new-arrival' : ''}`;
-      card.style.setProperty('--stagger', Math.min(index, 24));
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      updateCardNode(card, item);
-      return card;
-    }
-
-    function updateCardNode(card, item) {
-      const itemTier = tier(item);
-      const isRevealed = revealedSet.has(item.new_path);
-      const isFlagged = flaggedSet.has(item.new_path);
-      const filename = (item.new_path || '').split('/').pop();
-      const encodedKey = encodeURIComponent(item.new_path);
-      const catColor = CATEGORY_COLORS[(item.category || '').split('/')[0]] || '#94a3b8';
-      const catLabel = CATEGORY_LABELS[item.category] || item.category || 'Asset';
-
-      if (isFlagged) card.classList.add('is-flagged');
-      else card.classList.remove('is-flagged');
-
-      card.setAttribute('aria-label', `Asset ${filename}, status ${itemTier}`);
-
-      // PSNR meter calculation
-      const psnrVal = item.metrics?.psnr || 0;
-      const ssimVal = item.metrics?.ssim !== undefined ? Number(item.metrics.ssim).toFixed(4) : '--';
-      const timeVal = item.elapsed_s ? `${Number(item.elapsed_s).toFixed(1)}s` : '--';
-
-      const origDims = item.orig_dims ? `${item.orig_dims[0]}×${item.orig_dims[1]}` : '--';
-      const upDims = item.upscaled_dims ? `${item.upscaled_dims[0]}×${item.upscaled_dims[1]}` : '--';
-
-      const eyeSvg = isRevealed
-        ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`
-        : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
-
-      card.innerHTML = `
-        <div class="card-glare"></div>
-        <div class="card-thumb-wrap"
-             onclick="openLightbox('${encodedKey}')">
-          <img class="card-thumb-img ${isRevealed ? '' : 'blurred'}"
-               loading="lazy"
-               src="thumbs/${encodeURIComponent(item.thumb || '')}"
-               alt="${filename}"
-               onerror="this.src='fallback.png'">
-
-          <div class="card-top-overlay">
-            <div class="card-top-left">
-              <span class="card-cat-tag">
-                <span class="cat-dot" style="background: ${catColor};"></span>
-                ${catLabel}
-              </span>
-            </div>
-
-            <div class="card-overlay-actions">
-              <button class="card-icon-btn"
-                      title="Toggle Spoiler Blur"
-                      onclick="toggleSpoiler('${encodedKey}', event)"
-                      aria-label="Toggle blur spoiler">
-                ${eyeSvg}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content-area" onclick="openLightbox('${encodedKey}')">
-          <div class="card-filename-row">
-            <span class="card-filename ${hideFilenames ? 'obscured' : ''}" title="${filename}">${filename}</span>
-            <span class="card-time-stat">${timeVal}</span>
-          </div>
-
-          <div class="card-meta-line">
-            <span>${origDims} &rarr; <strong>${upDims}</strong></span>
-          </div>
-
-          <div class="card-metrics-line">
-            <span>PSNR: ${psnrVal ? psnrVal.toFixed(1) + ' dB' : '--'}</span>
-            <span class="metrics-dot">&bull;</span>
-            <span>SSIM: ${ssimVal}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    // --- HOLD TO PEEK & SPOILER CONTROLS ---
-    function onThumbMouseDown(encodedKey, e) {
-      if (e.button !== 0) return;
-      const card = e.currentTarget.closest('.asset-card');
-      const img = card?.querySelector('.card-thumb-img');
-      if (img && img.classList.contains('blurred')) {
-        img.classList.add('peeking');
-      }
-    }
-
-    function onThumbMouseUp(e) {
-      const card = e.currentTarget.closest('.asset-card');
-      const img = card?.querySelector('.card-thumb-img');
-      if (img) img.classList.remove('peeking');
-    }
-
-    function toggleSpoiler(encodedKey, e) {
-      if (e) e.stopPropagation();
-      const key = decodeURIComponent(encodedKey);
-      if (revealedSet.has(key)) revealedSet.delete(key);
-      else revealedSet.add(key);
-      persistState();
-      renderItemsKeyed();
-    }
-
-    function blurAll() {
-      revealedSet.clear();
-      persistState();
-      renderItemsKeyed();
-    }
-
-    function revealAll() {
-      const allItems = getAllLookupItems();
-      Object.keys(allItems).forEach(k => revealedSet.add(k));
-      persistState();
-      renderItemsKeyed();
-    }
-
-    function toggleHideFilenames() {
-      hideFilenames = !hideFilenames;
-      const btn = document.getElementById('btn-toggle-names');
-      if (btn) btn.classList.toggle('active', hideFilenames);
-      persistState();
-      renderItemsKeyed();
-    }
-
-    // --- FLAGGED RE-RUN LIST & RERUN.JSON ---
-    function toggleFlag(encodedKey, e) {
-      if (e) e.stopPropagation();
-      const key = decodeURIComponent(encodedKey);
-      const fn = key.split('/').pop();
-      if (flaggedSet.has(key)) {
-        flaggedSet.delete(key);
-        logActivity(`Unflagged ${fn}`, 'warn');
-      } else {
-        flaggedSet.add(key);
-        logActivity(`Flagged for rerun: ${fn}`, 'flag');
-      }
-      persistState();
-      updateFlagCount();
-      renderItemsKeyed();
-    }
-
-    function getAllLookupItems() {
-      return { ...(dataCache?.items || {}), ...(dataCache?.videos?.items || {}) };
-    }
-
-    function copyRerunList() {
-      const pItems = getAllLookupItems();
-      if (!flaggedSet.size) return;
-      const paths = [];
-      flaggedSet.forEach(k => {
-        const item = pItems[k];
-        if (item?.original_path) paths.push(item.original_path);
-        else paths.push(k);
-      });
-      navigator.clipboard.writeText(paths.join('\n')).then(() => {
-        const btn = document.getElementById('btn-copy-rerun');
-        const oldHtml = btn.innerHTML;
-        btn.innerHTML = `&check; Copied ${paths.length} paths`;
-        setTimeout(() => { btn.innerHTML = oldHtml; }, 2000);
-      });
-    }
-
-    function downloadRerunJson() {
-      const pItems = getAllLookupItems();
-      if (!flaggedSet.size) return;
-      const list = [];
-      flaggedSet.forEach(k => {
-        const it = pItems[k];
-        if (it) list.push(it);
-      });
-      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'rerun.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    // --- TOOLBAR HANDLERS ---
-    function setCategoryTab(cat, btn) {
-      currentCategory = cat;
-      visibleCount = CHUNK_SIZE;
-      document.querySelectorAll('.cat-tab-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      if (btn) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-      }
-      if (dataCache) {
-        const mChip = document.getElementById('sys-model-chip');
-        if (mChip) {
-          mChip.textContent = currentCategory === 'videos'
-            ? (dataCache.videos?.summary?.model || '2x AnimeJaNai SD V1b34 Strong (FP16)')
-            : '4x DAT2 + SD V1b34 Strong';
-        }
-        updateDashboard(dataCache, 0);
-      } else {
-        renderItemsKeyed();
-      }
-    }
-
-    function onSearchChange(val) {
-      searchQuery = (val || '').toLowerCase().trim();
-      visibleCount = CHUNK_SIZE;
-      renderItemsKeyed();
-    }
-
-    function onStatusFilterChange(val) {
-      currentStatus = val;
-      visibleCount = CHUNK_SIZE;
-      renderItemsKeyed();
-    }
-
-    function onSortChange(val) {
-      currentSort = val;
-      visibleCount = CHUNK_SIZE;
-      renderItemsKeyed();
-    }
-
-    function onGridSliderChange(val) {
-      const lvl = GRID_LEVELS[val] || GRID_LEVELS[2];
-      document.documentElement.style.setProperty('--card-min-width', lvl.width);
-      const lbl = document.getElementById('grid-snap-lbl');
-      if (lbl) lbl.textContent = lvl.name;
-      try { localStorage.setItem('muramasa_grid_level', val); } catch (e) {}
-    }
-
-    // Restore grid level
-    try {
-      const savedLvl = localStorage.getItem('muramasa_grid_level');
-      if (savedLvl && GRID_LEVELS[savedLvl]) {
-        document.addEventListener('DOMContentLoaded', () => {
-          const slider = document.getElementById('grid-snap-slider');
-          if (slider) slider.value = savedLvl;
-          onGridSliderChange(savedLvl);
-        });
-      }
-    } catch (e) {}
-
-    function toggleTelemetryDrawer() {
-      isDrawerOpen = !isDrawerOpen;
-      const drawer = document.getElementById('telemetry-drawer');
-      const btn = document.getElementById('toggle-telemetry-btn');
-      const chevron = document.getElementById('drawer-chevron');
-
-      if (isDrawerOpen) {
-        drawer.classList.add('open');
-        btn.classList.add('active');
-        btn.setAttribute('aria-expanded', 'true');
-        chevron.innerHTML = '<polyline points="18 15 12 9 6 15"/>';
-      } else {
-        drawer.classList.remove('open');
-        btn.classList.remove('active');
-        btn.setAttribute('aria-expanded', 'false');
-        chevron.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
-      }
-    }
-
-    // --- INFINITE SCROLL OBSERVER ---
-    const scrollObserver = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        if (getPhaseData()?.items && visibleCount < currentRenderList.length) {
-          visibleCount += CHUNK_SIZE;
-          renderItemsKeyed();
+          setLoading(true);
         }
       }
-    }, { rootMargin: '400px' });
-    scrollObserver.observe(document.getElementById('scroll-sentinel'));
+    }
 
-    // --- BUG FIX: HOTKEYS (IGNORE P & ESC IN INPUTS) ---
-    let lastEscTime = 0;
-    window.addEventListener('keydown', (e) => {
-      const activeTag = (document.activeElement?.tagName || '').toLowerCase();
-      if (['input', 'textarea', 'select'].includes(activeTag)) {
-        return; // Ignore P and Esc while user types
-      }
+    function resolveHashIndex() {
+      const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if (!raw) return 0;
+      const found = scenes.findIndex(s => s.id === raw);
+      return found >= 0 ? found : 0;
+    }
 
-      if (e.key === 'p' || e.key === 'P') {
-        blurAll();
-        closeLightbox();
-      } else if (e.key === 'Escape') {
-        const now = Date.now();
-        if (now - lastEscTime < 450) {
-          blurAll();
-        }
-        lastEscTime = now;
-        closeLightbox();
-      } else if (document.getElementById('lightbox-modal').classList.contains('active')) {
-        if (e.key === 'ArrowLeft') prevLightbox();
-        if (e.key === 'ArrowRight') nextLightbox();
+    zoomBtns.forEach(b => b.addEventListener('click', () => setZoom(parseFloat(b.dataset.zoom))));
+    btnZoomReset.addEventListener('click', () => setZoom(1));
+    btnPrev.addEventListener('click', () => selectSceneByIndex(activeIdx - 1));
+    btnNext.addEventListener('click', () => selectSceneByIndex(activeIdx + 1));
+
+    btnCopyLink.addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}#${scenes[activeIdx].id}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        btnCopyLink.textContent = 'Copied!';
+        liveStatus.textContent = `Copied link for ${scenes[activeIdx].title}`;
+      } catch {
+        location.hash = scenes[activeIdx].id;
+        btnCopyLink.textContent = 'URL Updated';
       }
+      setTimeout(() => { btnCopyLink.textContent = 'Copy Link'; }, 1600);
     });
 
-    // Auto blur on window blur or tab hidden
-    window.addEventListener('blur', () => { blurAll(); });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        blurAll();
-        if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
-        const dot = document.getElementById('live-dot');
-        const text = document.getElementById('live-text');
-        if (dot) dot.className = 'pulse-dot offline';
-        if (text) text.textContent = 'Polling Paused';
-      } else {
-        if (!pollInterval) {
-          pollInterval = setInterval(fetchProgress, 3000);
-          fetchProgress();
-        }
-      }
+    btnPlay.addEventListener('click', () => {
+      if (vidAfter.paused) playBoth();
+      else pauseBoth();
+    });
+    btnMute.addEventListener('click', () => {
+      vidAfter.muted = !vidAfter.muted;
+      btnMute.textContent = vidAfter.muted ? 'Muted' : 'Sound On';
+      btnMute.setAttribute('aria-pressed', String(vidAfter.muted));
+    });
+    const endSeek = () => { seekingVideo = false; };
+    vidSeek.addEventListener('pointerdown', () => { seekingVideo = true; });
+    vidSeek.addEventListener('pointerup', endSeek);
+    vidSeek.addEventListener('pointercancel', endSeek);
+    vidSeek.addEventListener('blur', endSeek);
+    vidSeek.addEventListener('input', e => {
+      if (!isFinite(vidAfter.duration) || vidAfter.duration <= 0) return;
+      const target = (parseFloat(e.target.value) / 1000) * vidAfter.duration;
+      vidAfter.currentTime = target;
+      vidBefore.currentTime = target;
+      vidTime.textContent = `${fmtTime(target)} / ${fmtTime(vidAfter.duration)}`;
+    });
+    vidAfter.addEventListener('loadedmetadata', () => {
+      vidTime.textContent = `${fmtTime(vidAfter.currentTime)} / ${fmtTime(vidAfter.duration)}`;
+    });
+    vidAfter.addEventListener('play', updatePlayState);
+    vidAfter.addEventListener('pause', updatePlayState);
+
+    scenes.forEach((sc, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', 'false');
+      btn.dataset.id = sc.id;
+      const strong = document.createElement('strong');
+      strong.textContent = sc.title;
+      btn.appendChild(strong);
+      btn.addEventListener('click', () => selectSceneByIndex(idx));
+      tabsEl.appendChild(btn);
     });
 
-    // --- 5. ADVANCED LIGHTBOX MODAL ---
-    let activeLightboxIndex = -1;
-    let lbMode = 'slider';
-    let zoomLevel = 1.0;
-    let panX = 0, panY = 0;
-    let isPanning = false;
-    let startX = 0, startY = 0;
+    window.addEventListener('hashchange', () => {
+      const idx = resolveHashIndex();
+      if (idx !== activeIdx) selectSceneByIndex(idx, false);
+    });
 
-    function openLightbox(encodedKey) {
-      const key = decodeURIComponent(encodedKey);
-      activeLightboxIndex = currentRenderList.findIndex(it => it.new_path === key);
-      if (activeLightboxIndex === -1) return;
+    selectSceneByIndex(resolveHashIndex(), false);
 
-      zoomLevel = 1.0;
-      panX = 0; panY = 0;
-      updateLightboxTransform();
-
-      loadLightboxItem(currentRenderList[activeLightboxIndex]);
-      document.getElementById('lightbox-modal').classList.add('active');
+    function updateFromClientX(clientX) {
+      const rect = stage.getBoundingClientRect();
+      setSplit(((clientX - rect.left) / rect.width) * 100);
     }
 
-    const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*/<>=+";
-    function scrambleText(element, finalText, duration = 320) {
-      if (!element || !finalText) return;
-      const start = performance.now();
-      function tick(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const resolved = Math.floor(progress * finalText.length);
-        let next = finalText.slice(0, resolved);
-        for (let i = resolved; i < finalText.length; i++) {
-          const ch = finalText[i];
-          next += (ch === ' ' || ch === '.' || ch === '_' || ch === '-') ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        }
-        element.textContent = next;
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    let isFillScreen = false;
-    function toggleLightboxFit() {
-      isFillScreen = !isFillScreen;
-      const holder = document.getElementById('lb-canvas-holder');
-      const btn = document.getElementById('btn-toggle-fit');
-      if (holder) {
-        holder.classList.toggle('is-fill-screen', isFillScreen);
-      }
-      if (btn) {
-        btn.textContent = isFillScreen ? 'Fit Aspect' : 'Fill Screen';
-        btn.classList.toggle('active', isFillScreen);
-      }
-    }
-
-    function loadLightboxItem(item) {
-      const fn = (item.new_path || '').split('/').pop();
-      const fnEl = document.getElementById('lb-filename-text');
-      if (fnEl) {
-        scrambleText(fnEl, fn, 320);
-      } else if (document.getElementById('lb-filename')) {
-        document.getElementById('lb-filename').childNodes[0].nodeValue = fn + ' ';
-      }
-      
-      const orig = item.orig_dims ? `${item.orig_dims[0]}×${item.orig_dims[1]}` : '--';
-      const up = item.upscaled_dims ? `${item.upscaled_dims[0]}×${item.upscaled_dims[1]}` : '--';
-      const catLabel = CATEGORY_LABELS[item.category] || item.category || '';
-      document.getElementById('lb-meta').textContent = `${catLabel} · ${orig} → ${up}`;
-
-      const dims = item.upscaled_dims || item.orig_dims || [16, 9];
-      const aspect = (dims[0] && dims[1]) ? (dims[0] / dims[1]) : (16 / 9);
-      const holder = document.getElementById('lb-canvas-holder');
-      if (holder) holder.style.setProperty('--canvas-aspect', aspect.toFixed(4));
-
-      const imgAfter = document.getElementById('lb-img-after');
-      const imgBefore = document.getElementById('lb-img-before');
-      const sliderLine = document.getElementById('lb-slider-line');
-      const sliderHandle = document.getElementById('lb-slider-handle');
-      const tagOrig = document.getElementById('lb-tag-orig');
-      const tagUp = document.getElementById('lb-tag-up');
-      const modeSwitches = document.getElementById('lb-mode-switches');
-
-      imgAfter.style.display = 'block';
-      imgBefore.style.display = 'block';
-      if (sliderLine) sliderLine.style.display = '';
-      if (sliderHandle) sliderHandle.style.display = '';
-      if (tagOrig) tagOrig.style.display = '';
-      if (tagUp) tagUp.style.display = '';
-      if (modeSwitches) modeSwitches.style.display = '';
-
-      const thumbUrl = `thumbs/${encodeURIComponent(item.thumb || '')}`;
-
-      if (tagOrig) tagOrig.textContent = `ORIGINAL (${orig}) · PIXELATED`;
-      if (tagUp) tagUp.textContent = `2K REMASTER (${up})`;
-
-      const isLocal = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
-      if (isLocal) {
-        imgAfter.src = `/api/img/2k?path=${encodeURIComponent(item.new_path)}`;
-        imgBefore.src = `/api/img/orig?path=${encodeURIComponent(item.new_path)}`;
-      } else {
-        imgAfter.src = thumbUrl;
-        imgBefore.src = thumbUrl;
-      }
-
-      imgAfter.onerror = function() { this.src = thumbUrl; };
-      imgBefore.onerror = function() { this.src = thumbUrl; };
-
-      const m = item.metrics || {};
-      document.getElementById('lb-psnr').textContent = m.psnr !== undefined ? Number(m.psnr).toFixed(2) : '--';
-      document.getElementById('lb-ssim').textContent = m.ssim !== undefined ? Number(m.ssim).toFixed(4) : '--';
-      document.getElementById('lb-time').textContent = item.elapsed_s ? `${Number(item.elapsed_s).toFixed(1)}s` : '--';
-
-      const isFlagged = flaggedSet.has(item.new_path);
-      const flagBtn = document.getElementById('lb-flag-toggle');
-      flagBtn.innerHTML = `
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-        ${isFlagged ? 'Flagged (Remove)' : 'Flag Rerun'}
-      `;
-
-      updateLightboxSlider(50);
-    }
-
-    function toggleLightboxFlag() {
-      if (activeLightboxIndex < 0) return;
-      const item = currentRenderList[activeLightboxIndex];
-      toggleFlag(encodeURIComponent(item.new_path));
-      loadLightboxItem(item);
-    }
-
-    function prevLightbox(e) {
-      if (e) e.stopPropagation();
-      if (activeLightboxIndex > 0) {
-        activeLightboxIndex--;
-        loadLightboxItem(currentRenderList[activeLightboxIndex]);
-      }
-    }
-
-    function nextLightbox(e) {
-      if (e) e.stopPropagation();
-      if (activeLightboxIndex < currentRenderList.length - 1) {
-        activeLightboxIndex++;
-        loadLightboxItem(currentRenderList[activeLightboxIndex]);
-      }
-    }
-
-    function setLightboxMode(mode) {
-      lbMode = mode;
-      const vp = document.getElementById('lb-viewport');
-      vp.className = `lightbox-stage-viewport comp-mode-${mode}`;
-
-      document.querySelectorAll('.lb-mode-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(`btn-mode-${mode}`).classList.add('active');
-
-      if (mode === 'flicker') {
-        vp.onmouseenter = () => vp.classList.add('flicker-active');
-        vp.onmouseleave = () => vp.classList.remove('flicker-active');
-      } else {
-        vp.onmouseenter = null;
-        vp.onmouseleave = null;
-        vp.classList.remove('flicker-active');
-      }
-    }
-
-    function updateLightboxSlider(val) {
-      const holder = document.getElementById('lb-canvas-holder');
-      if (holder) holder.style.setProperty('--split-pos', `${val}%`);
-    }
-
-    function onLightboxMouseMove(e) {
-      if (lbMode !== 'slider' || isPanning) return;
-      const holder = document.getElementById('lb-canvas-holder');
-      if (!holder) return;
-      const rect = holder.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-      updateLightboxSlider(pct.toFixed(2));
-    }
-
-    function onLightboxTouchMove(e) {
-      if (lbMode !== 'slider' || !e.touches || !e.touches[0]) return;
-      const holder = document.getElementById('lb-canvas-holder');
-      if (!holder) return;
-      const rect = holder.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(100, ((e.touches[0].clientX - rect.left) / rect.width) * 100));
-      updateLightboxSlider(pct.toFixed(2));
-    }
-
-    function onLightboxWheel(e) {
+    // Restrict wheel zoom to Ctrl/Cmd+wheel so normal page scrolling is never trapped
+    stage.addEventListener('wheel', e => {
+      if (activeType !== 'image' || (!e.ctrlKey && !e.metaKey)) return;
       e.preventDefault();
-      const delta = e.deltaY > 0 ? -0.2 : 0.2;
-      zoomLevel = Math.max(1.0, Math.min(4.0, zoomLevel + delta));
-      if (zoomLevel === 1.0) { panX = 0; panY = 0; }
-      document.getElementById('lb-zoom-val').textContent = zoomLevel.toFixed(1) + 'x';
-      updateLightboxTransform();
+      setZoom(zoom + (e.deltaY < 0 ? 0.5 : -0.5), e.clientX, e.clientY);
+    }, { passive: false });
+
+    stage.addEventListener('dblclick', e => {
+      if (activeType !== 'image') return;
+      setZoom(zoom > 1.001 ? 1 : 2, e.clientX, e.clientY);
+    });
+
+    function getPinchGeometry() {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[0].x - pts[1].x;
+      const dy = pts[0].y - pts[1].y;
+      return {
+        dist: Math.hypot(dx, dy),
+        cx: (pts[0].x + pts[1].x) / 2,
+        cy: (pts[0].y + pts[1].y) / 2,
+      };
     }
 
-    function startPan(e) {
-      if (zoomLevel <= 1.0) return;
-      isPanning = true;
-      startX = e.clientX - panX;
-      startY = e.clientY - panY;
-      window.addEventListener('mousemove', onPanMove);
-      window.addEventListener('mouseup', stopPan);
+    stage.addEventListener('pointerdown', e => {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activeType === 'image' && activePointers.size === 2) {
+        dragMode = 'pinch';
+        const g = getPinchGeometry();
+        pinchStartDist = Math.max(1, g.dist);
+        pinchStartZoom = zoom;
+        return;
+      }
+      if (activePointers.size > 1) return;
+
+      const rect = stage.getBoundingClientRect();
+      const splitPx = rect.left + (pct / 100) * rect.width;
+      try { stage.setPointerCapture(e.pointerId); } catch {}
+      if (activeType === 'image' && zoom > 1.001 && Math.abs(e.clientX - splitPx) > 28) {
+        dragMode = 'pan';
+        panStart = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+        stage.style.cursor = 'grabbing';
+      } else {
+        dragMode = 'split';
+        stage.style.cursor = 'ew-resize';
+        updateFromClientX(e.clientX);
+      }
+    });
+
+    stage.addEventListener('pointermove', e => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (dragMode === 'pinch' && activePointers.size === 2) {
+        const g = getPinchGeometry();
+        setZoom(pinchStartZoom * (g.dist / pinchStartDist), g.cx, g.cy);
+        return;
+      }
+      if (dragMode === 'split') {
+        updateFromClientX(e.clientX);
+      } else if (dragMode === 'pan') {
+        panX = panStart.px + (e.clientX - panStart.x);
+        panY = panStart.py + (e.clientY - panStart.y);
+        applyZoomTransform();
+      } else if (activeType === 'image' && zoom > 1.001) {
+        const rect = stage.getBoundingClientRect();
+        const splitPx = rect.left + (pct / 100) * rect.width;
+        stage.style.cursor = Math.abs(e.clientX - splitPx) <= 28 ? 'ew-resize' : 'grab';
+      }
+    });
+
+    function clearPointer(e) {
+      if (e && e.pointerId !== undefined) activePointers.delete(e.pointerId);
+      if (activePointers.size < 2 && dragMode === 'pinch') dragMode = null;
+      if (activePointers.size === 0) {
+        dragMode = null;
+        stage.style.cursor = activeType === 'image' && zoom > 1.001 ? 'grab' : 'ew-resize';
+      }
+      seekingVideo = false;
     }
+    window.addEventListener('pointerup', clearPointer);
+    window.addEventListener('pointercancel', clearPointer);
+    window.addEventListener('blur', () => {
+      activePointers.clear();
+      dragMode = null;
+      seekingVideo = false;
+    });
+    window.addEventListener('resize', applyZoomTransform);
 
-    function onPanMove(e) {
-      if (!isPanning) return;
-      panX = e.clientX - startX;
-      panY = e.clientY - startY;
-      updateLightboxTransform();
-    }
+    range.addEventListener('input', e => setSplit(parseFloat(e.target.value)));
 
-    function stopPan() {
-      isPanning = false;
-      window.removeEventListener('mousemove', onPanMove);
-      window.removeEventListener('mouseup', stopPan);
-    }
-
-    function updateLightboxTransform() {
-      document.getElementById('lb-canvas-holder').style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox-modal').classList.remove('active');
-      activeLightboxIndex = -1;
-    }
-
-    function closeLightboxOnBackdrop(e) {
-      if (e.target === document.getElementById('lightbox-modal')) closeLightbox();
-    }
-
-    // --- 3D TILT & SPECULAR GLARE (MAX 4 DEGREE, HOVERED CARD ONLY) ---
-    function initCardTilt() {
-      const grid = document.getElementById('cards-grid');
-      if (!grid) return;
-
-      grid.addEventListener('mousemove', (e) => {
-        const card = e.target.closest('.asset-card');
-        if (!card) return;
-
-        const rect = card.getBoundingClientRect();
-        // Normalized coordinates from card center (-1 to +1)
-        const normX = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)));
-        const normY = Math.max(-1, Math.min(1, (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)));
-
-        // Max 4 degrees tilt
-        const rotY = (normX * 4).toFixed(2);
-        const rotX = (-normY * 4).toFixed(2);
-
-        card.style.transition = 'transform 0.08s ease-out, border-color 0.2s, box-shadow 0.2s';
-        card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`;
-
-        const glare = card.querySelector('.card-glare');
-        if (glare) {
-          const px = Math.round(((e.clientX - rect.left) / rect.width) * 100);
-          const py = Math.round(((e.clientY - rect.top) / rect.height) * 100);
-          glare.style.opacity = '1';
-          glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 65%)`;
-        }
-      });
-
-      grid.addEventListener('mouseout', (e) => {
-        const card = e.target.closest('.asset-card');
-        if (!card) return;
-        if (!card.contains(e.relatedTarget)) {
-          card.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s';
-          card.style.transform = '';
-          const glare = card.querySelector('.card-glare');
-          if (glare) glare.style.opacity = '0';
-        }
-      });
-    }
-
-    // --- MAGNETIC ACTION BUTTONS (STRICTLY ON BLUR ALL / REVEAL ALL) ---
-    function initMagneticButtons() {
-      const btns = [document.getElementById('btn-blur-all'), document.getElementById('btn-reveal-all')].filter(Boolean);
-
-      btns.forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const relX = e.clientX - (rect.left + rect.width / 2);
-          const relY = e.clientY - (rect.top + rect.height / 2);
-          btn.style.transition = 'transform 0.1s ease-out';
-          btn.style.transform = `translate(${relX * 0.35}px, ${relY * 0.35}px) scale(1.04)`;
-        });
-
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transition = 'transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2)';
-          btn.style.transform = 'translate(0px, 0px) scale(1)';
-        });
-      });
-    }
-
-    // Initialize Polling & Interactive Systems
-    initCardTilt();
-    initMagneticButtons();
-    fetchProgress();
-    pollInterval = setInterval(fetchProgress, 3000);
+    window.addEventListener('keydown', e => {
+      const target = e.target;
+      const tag = target && target.tagName ? target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A' || (target && target.isContentEditable)) {
+        return;
+      }
+      if (e.key === 'ArrowLeft') setSplit(pct - 2);
+      else if (e.key === 'ArrowRight') setSplit(pct + 2);
+      else if (e.key === '[') selectSceneByIndex(activeIdx - 1);
+      else if (e.key === ']') selectSceneByIndex(activeIdx + 1);
+      else if (activeType === 'image' && (e.key === '+' || e.key === '=')) setZoom(zoom + 0.5);
+      else if (activeType === 'image' && e.key === '-') setZoom(zoom - 0.5);
+      else if (activeType === 'image' && e.key === '0') setZoom(1);
+    });
   </script>
 </body>
 </html>

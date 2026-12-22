@@ -1,5 +1,5 @@
 {
-  "patch_version": "1.0.2",
+  "patch_version": "1.0.3",
   "assets_tag": "assets-v1.0",
   "packs": [
     {
@@ -45,11 +45,18 @@
       "sha256": "66fc887e5f7c35f1213d2f6ba51cc456880e85245cf36ea0769303f91d126c8c"
     },
     {
-      "id": "core_patch",
-      "name": "Core Patch v1.0.2 (DLL, Scripts & Poem Fix)",
+      "id": "core_data_v102",
+      "name": "Core Data (Scripts, Overrides & Poem Fix)",
       "url": "https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/download/assets-v1.0/Core_Patch_v1.0.2.zip",
       "size": 78575399,
       "sha256": "6f949d22eadd843a27a3f681edd6666f54602bcaa65dbd7b8d95e9f983e10e4e"
+    },
+    {
+      "id": "core_patch",
+      "name": "Core DLL v1.0.3 (Non-Latin Path Fix)",
+      "url": "https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/download/assets-v1.0/Core_DLL_v1.0.3.zip",
+      "size": 322164,
+      "sha256": "44db4103b8a5916f22fb5bc271877e6fe239d1fc293aec4389124511786fd92a"
     }
   ]
 }
