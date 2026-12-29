@@ -14,7 +14,7 @@ import pefile
 
 EXPECTED_V102_SHA256 = "583DFB7859AE0FC01833C853BD3ED81D7F71D145AB01BCC2D30DBC2C9BDA5288"
 OLD_BANNER = b"=== Muramasa 2K Patch (d3d11.dll proxy) attached ==="
-NEW_BANNER = b"=== Muramasa HD Patch v1.0.4 (d3d11) attached ==="
+NEW_BANNER = b"=== Muramasa HD Patch v1.0.5 (d3d11) attached ==="
 
 
 def align_up(val, align):
@@ -174,6 +174,41 @@ def patch_dll(src_dll, c_src, out_dll, obj_out):
     )
     assert len(patched_site) == len(expected_orig), f"Site length mismatch: {len(patched_site)}"
     raw[site_off:site_off + len(patched_site)] = patched_site
+
+    # Issue #2 fix: when monitor < 2560x1440 (at 0x10007be1), clamp cfg->width/height
+    # ([edi+0x38]=esi, [edi+0x3c]=eax) to match the Borderless2K window 1:1 so menu hitboxes align.
+    clamp_site_rva = 0x7BE1
+    clamp_site_off = pe.get_offset_from_rva(clamp_site_rva)
+    expected_clamp_orig = bytes.fromhex("8b4df0833901751f")
+    assert bytes(raw[clamp_site_off:clamp_site_off + len(expected_clamp_orig)]) == expected_clamp_orig, (
+        "Issue #2 clamp site bytes mismatch"
+    )
+    clamp_stub_rva = new_va + len(blob)
+    clamp_stub_off = new_raw_off + len(blob)
+    # 85 f6          test esi, esi
+    # 7e 0b          jle +11
+    # 85 c0          test eax, eax
+    # 7e 07          jle +7
+    # 89 77 38       mov [edi+0x38], esi
+    # 89 47 3c       mov [edi+0x3c], eax
+    # 8b 4d f0       mov ecx, [ebp-0x10]
+    # 83 39 01       cmp dword ptr [ecx], 1
+    # 75 xx          jne 0x10007c08 (rel8 won't reach; use 0f 85 rel32)
+    # e9 rel32       jmp 0x10007be9
+    # Wait: use explicit 32-bit relative jumps for both targets.
+    clamp_prefix = bytes.fromhex("85f67e0a85c07e0689773889473c8b4df0833901")
+    jne_disp = 0x7C08 - (clamp_stub_rva + len(clamp_prefix) + 6)
+    jmp_disp = 0x7BE9 - (clamp_stub_rva + len(clamp_prefix) + 6 + 5)
+    clamp_stub = clamp_prefix + b"\x0f\x85" + struct.pack("<i", jne_disp) + b"\xe9" + struct.pack("<i", jmp_disp)
+    assert len(blob) + len(clamp_stub) <= new_raw_sz, "Clamp stub does not fit in .ufix padding"
+    raw[clamp_stub_off:clamp_stub_off + len(clamp_stub)] = clamp_stub
+    new_vsz = len(blob) + len(clamp_stub)
+    struct.pack_into("<I", raw, new_hdr_off + 8, new_vsz)
+
+    clamp_jmp_rel32 = clamp_stub_rva - (clamp_site_rva + 5)
+    patched_clamp_site = b"\xe9" + struct.pack("<i", clamp_jmp_rel32) + b"\x90\x90\x90"
+    assert len(patched_clamp_site) == len(expected_clamp_orig)
+    raw[clamp_site_off:clamp_site_off + len(patched_clamp_site)] = patched_clamp_site
 
     # Recompute PE checksum
     pe_out = pefile.PE(data=bytes(raw))

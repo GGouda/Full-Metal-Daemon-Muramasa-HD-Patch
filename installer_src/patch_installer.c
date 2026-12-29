@@ -17,8 +17,8 @@
 #include <string.h>
 #include <wchar.h>
 
-#define APP_VERSION_A  "1.0.4"
-#define APP_VERSION_W  L"1.0.4"
+#define APP_VERSION_A  "1.0.5"
+#define APP_VERSION_W  L"1.0.5"
 #define APP_TITLE_W    L"Full Metal Daemon Muramasa HD Patch Installer v" APP_VERSION_W
 #define DEFAULT_MANIFEST_URL L"https://raw.githubusercontent.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/main/release_manifest.json"
 #define RELEASES_URL   L"https://github.com/GGouda/Full-Metal-Daemon-Muramasa-HD-Patch/releases/latest"
